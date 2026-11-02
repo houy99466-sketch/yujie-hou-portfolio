@@ -15,7 +15,8 @@ export const octoberSystems = [
     architectureImage: '/assets/jingtuzhihang-kit.webp',
     architectureAlt: '参赛材料中的套件方案：船控主机、船载通信模块与船控 GCS。图中功能描述为团队系统方案。',
     facts: ['项目技术负责人', '省赛银奖及以上', '赛事进行中'],
-    stack: ['多源融合感知', '路径规划', '运动控制', '船控 GCS', '模块化套件'],
+    stack: ['多源融合感知', '路径规划', '运动控制'],
+    platforms: ['船控主机', '船载通信模块', 'GCS 地面站'],
     challenge: '小型船艇的探测任务需要把环境感知、路径决策、运动控制、通信与地面站连接起来，并清楚区分系统能力、个人职责和后续集成方向。',
     flow: ['环境感知', '决策 / 路径规划', '运动控制', '船控主机', '船艇执行 / 状态回传'],
     contributions: [
@@ -52,7 +53,8 @@ export const octoberSystems = [
     architectureImage: '/assets/quest-monocular-depth.webp',
     architectureAlt: '同一帧 RGB 输入与估计深度。颜色表示模型推断的相对几何，不是标定后的真实距离。',
     facts: ['STM32 固件', '头部跟随真机确认', 'MoGe-2 / DA3'],
-    stack: ['STM32F103', 'C/C++', 'Python', 'WebXR', 'WebSocket', 'PyTorch', 'MoGe-2', 'DA3'],
+    stack: ['C/C++', 'Python', 'WebXR', 'WebSocket', 'PyTorch', 'MoGe-2', 'DA3'],
+    platforms: ['STM32F103', 'ESP32-S3', 'Meta Quest 3', 'USB 摄像头'],
     challenge: '遥操作既要保持头显输入与执行器响应连贯，也要处理失联停止、状态恢复和视觉帧积压；单目三维显示还需要保持图像与几何对应。',
     flow: ['Quest 3 手柄 / 姿态', 'WebXR / PC 网关', 'STM32 / PWM', '摄像头', 'GPU 几何推理', 'Quest 三维显示'],
     contributions: [
@@ -120,7 +122,8 @@ export const octoberSystemTranslationsEn = {
     imageAlt: 'Vessel controller, communications module, and ground control station from the competition deck',
     architectureAlt: 'Team system proposal from the competition deck: vessel controller, communications module, and GCS.',
     facts: ['Project technical lead', 'Provincial Silver or above', 'Competition ongoing'],
-    stack: ['Sensor fusion', 'Path planning', 'Motion control', 'Vessel GCS', 'Modular kit'],
+    stack: ['Sensor fusion', 'Path planning', 'Motion control'],
+    platforms: ['Vessel controller', 'Communications module', 'GCS'],
     challenge: 'A small vessel exploration system must connect perception, planning, control, communications, and ground operations while keeping system capabilities and personal responsibilities explicit.',
     flow: ['Perception', 'Decision / planning', 'Motion control', 'Vessel controller', 'Actuation / telemetry'],
     contributions: ['Led the technical scope and architecture material for the provincial competition.', 'Organized technical descriptions for sensor fusion, hydrodynamic planning, and motion control.', 'Documented the controller, communications module, GCS, and integration workflow.', 'Separated the current system scope from future integration directions.'],
@@ -129,6 +132,7 @@ export const octoberSystemTranslationsEn = {
     gallery: [{ src: '/assets/jingtuzhihang-navigation.webp', alt: 'Autonomous vessel navigation test image from the competition deck', caption: 'Team navigation test scenario shown in the competition deck.' }],
   },
   'quest-teleoperation': {
+    platforms: ['STM32F103', 'ESP32-S3', 'Meta Quest 3', 'USB camera'],
     title: 'Quest 3 Teleoperation & Monocular 3D Perception',
     shortTitle: 'Quest 3 Teleoperation',
     category: 'Robot Teleoperation / Embedded Systems / Deep Learning',

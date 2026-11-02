@@ -43,11 +43,20 @@ export function SystemDetailPage() {
             <figcaption>{system.architectureAlt}</figcaption>
           </figure>
         ) : null}
+        <h3 className="project-technology-label">{copy.systemDetail.stack}</h3>
         <div className="stack-line" aria-label={copy.systemDetail.stack}>
           {system.stack.map((item) => (
             <span key={item}>{item}</span>
           ))}
         </div>
+        {system.platforms?.length ? (
+          <>
+            <h3 className="project-technology-label">{copy.systemDetail.platforms}</h3>
+            <div className="stack-line" aria-label={copy.systemDetail.platforms}>
+              {system.platforms.map((item) => <span key={item}>{item}</span>)}
+            </div>
+          </>
+        ) : null}
         <ProjectGallery images={system.gallery} />
       </DetailSection>
 

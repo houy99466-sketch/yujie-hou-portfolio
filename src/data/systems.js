@@ -19,7 +19,8 @@ export const systems = [
     architectureImage: '/assets/uav-usv-architecture.webp',
     architectureAlt: '无人机无人船协同系统架构图',
     facts: ['真实硬件', '公开演示', '系统集成'],
-    stack: ['ROS2', 'MAVROS', 'MAVLink', 'ArduPilot', 'Pixhawk 6C Mini', 'QGroundControl', 'PID'],
+    stack: ['ROS2', 'MAVROS', 'MAVLink', 'YOLOv8', 'A*', 'DWA', 'SAC', 'PID'],
+    platforms: ['Linux', 'ArduPilot', 'QGroundControl', 'Pixhawk 6C Mini', 'Jetson Orin Nano', 'M10P 激光雷达'],
     challenge:
       '项目不是桌面仿真，而是需要让无人船硬件、飞控、通信、地面站与自主模块在真实湖面环境中协同工作。',
     flow: ['自研地面站', '4G / MAVLink', 'Jetson / ROS2', 'MAVROS', 'Pixhawk', '双电机推进'],
@@ -27,6 +28,7 @@ export const systems = [
       '搭建无人船子系统，完成硬件组装、接线、调试与参数整定。',
       '编写无人船侧代码，集成 ROS2、MAVLink、MAVROS 与 ArduPilot 相关工作流。',
       '打通基于 QGC 二次开发地面站与无人船的通信和控制链路。',
+      '使用 YOLOv8 进行视觉目标检测，集成 A* 路径规划与基于激光雷达点云的 DWA 避障；项目实际应用 SAC 强化学习算法。',
     ],
     evidence: [
       '公开演示记录了真实无人船运动与控制、模式切换、跟随和环绕行为。',
@@ -34,7 +36,7 @@ export const systems = [
       '系统技术说明与架构图可进一步验证通信、控制和推进链路。',
     ],
     limitations: [
-      '当前公开演示没有展示 YOLOv8 与 DWA 功能。',
+      '公开演示未完整展示上述感知与规划算法，不以演示画面推定各算法的性能指标。',
       '个人职责集中在无人船和系统集成，不将无人机侧实现归入个人贡献。',
     ],
     links: [{ label: '观看 UAV-USV 公开演示', href: publicLinks.uavDemo, kind: 'video' }],
@@ -53,7 +55,8 @@ export const systems = [
     image: '/assets/thermal-control-ui.webp',
     imageAlt: '150 摄氏度设定下的 Python 温度控制界面',
     facts: ['本科创新项目结题', '完整固件', '代表性测试'],
-    stack: ['STM32H743', 'C/C++', 'Python', 'PT100', '惠斯登电桥', '自整定 PID', '卡尔曼滤波'],
+    stack: ['C/C++', 'Python', '串口通信', 'PWM 驱动', '自整定 PID', 'Lambda 整定', '积分抗饱和', '卡尔曼滤波'],
+    platforms: ['STM32H743', 'PT100', '惠斯登电桥'],
     challenge:
       '多通道温度测量需要同时处理传感器读数、控制稳定性、参数整定、串口通信与上位机可视化。',
     flow: ['PT100 / 电桥', 'ADC 采样', 'STM32H743', 'PID / 滤波', 'PWM 输出', 'Python 上位机'],
@@ -84,7 +87,8 @@ export const systems = [
     image: '/assets/vr-digital-twin.webp',
     imageAlt: '运行在 VR 环境中的聚变托卡马克数字孪生',
     facts: ['Quest 3 真机', '动态诊断数据', '公开演示'],
-    stack: ['Unity', 'Meta Quest 3', 'XR Interaction Toolkit', '动态数据表', 'PINN'],
+    stack: ['Unity', 'XR Interaction Toolkit', 'PINN'],
+    platforms: ['Meta Quest 3'],
     challenge:
       '科学数据、计算脚本和三维模型需要在一个可交互的 XR 场景中保持清晰的数据对应关系和真机运行能力。',
     flow: ['诊断数据', '数据 / 计算脚本', 'Unity 场景', 'XR 交互', 'Quest 3 真机'],
@@ -160,7 +164,8 @@ export const systems = [
       { src: '/assets/ifocus-cover.webp', alt: 'iFocus 团队在 Hong Kong Physical AI Hackathon 获奖合影', caption: 'Hong Kong Physical AI Hackathon · K3 智算先鋒獎。' },
     ],
     facts: ['Hackathon 获奖', '开发者大会展示', '多模态检测'],
-    stack: ['Python', 'Flask', 'MediaPipe', 'OpenCV', 'DeepSeek API', 'K3', 'PIPER X'],
+    stack: ['Python', 'Flask', 'MediaPipe', 'OpenCV', 'VLM / LLM API', 'HTTP API'],
+    platforms: ['Windows PC', 'K3', 'PIPER X'],
     challenge:
       '不是简单计时，而是综合判断用户是否仍在任务状态：进程检测判断软件是否合理，屏幕分析判断内容是否相关，视觉追踪判断用户是否面向屏幕。',
     flow: ['手机创建任务', 'PC 任务理解(LLM)', '前台进程检测', '屏幕截图分析', '摄像头视觉追踪', 'K3 读取状态并反馈'],
@@ -189,6 +194,7 @@ export const systems = [
 const systemTranslationsEn = {
   ...octoberSystemTranslationsEn,
   'uav-usv': {
+    platforms: ['Linux', 'ArduPilot', 'QGroundControl', 'Pixhawk 6C Mini', 'Jetson Orin Nano', 'M10P LiDAR'],
     title: 'UAV-USV Cooperative Autonomous System',
     shortTitle: 'UAV-USV Cooperative System',
     category: 'Autonomous Robotics / Real Hardware',
@@ -205,6 +211,7 @@ const systemTranslationsEn = {
       'Built the USV subsystem and completed hardware assembly, wiring, debugging, and parameter tuning.',
       'Developed USV-side code and integrated ROS2, MAVLink, MAVROS, and ArduPilot workflows.',
       'Connected the QGC-derived ground station to the USV communication and control chain.',
+      'Used YOLOv8 for visual detection, integrated A* planning and LiDAR-based DWA avoidance, and applied SAC reinforcement learning in the project.',
     ],
     evidence: [
       'The public demo records physical USV motion control, mode switching, following, and circling behaviors.',
@@ -212,12 +219,14 @@ const systemTranslationsEn = {
       'Technical documentation and the architecture diagram further verify the communication, control, and propulsion chain.',
     ],
     limitations: [
-      'The current public demo does not show YOLOv8 or DWA functionality.',
+      'The public demo does not show all perception and planning functions and does not establish performance metrics for each algorithm.',
       'My responsibilities focused on the USV and system integration; UAV-side implementation is not presented as my contribution.',
     ],
     links: [{ label: 'Watch the public UAV-USV demo', href: publicLinks.uavDemo, kind: 'video' }],
   },
   'thermal-control': {
+    stack: ['C/C++', 'Python', 'Serial communication', 'PWM actuation', 'Auto-tuning PID', 'Lambda tuning', 'Integral anti-windup', 'Kalman filtering'],
+    platforms: ['STM32H743', 'PT100', 'Wheatstone bridge'],
     title: 'Multi-Channel Thermal Measurement & Control Instrument',
     shortTitle: 'Multi-Channel Thermal Controller',
     category: 'Embedded Control / Measurement System',

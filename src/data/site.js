@@ -22,7 +22,7 @@ export const navItems = [
   { label: '首页', href: '/', end: true },
   { label: '工程系统', href: '/systems' },
   { label: 'AI 工具流', href: '/ai-workflows' },
-  { label: '技能图谱', href: '/skills' },
+  { label: '技术能力', href: '/skills' },
   { label: '经历与成果', href: '/profile' },
   { label: '欢迎联系', href: '/contact' },
 ]
@@ -31,7 +31,7 @@ export const navItemsEn = [
   { label: 'Home', href: '/', end: true },
   { label: 'Engineering Systems', href: '/systems' },
   { label: 'AI Workflows', href: '/ai-workflows' },
-  { label: 'Capability Map', href: '/skills' },
+  { label: 'Technical Skills', href: '/skills' },
   { label: 'Experience', href: '/profile' },
   { label: 'Contact', href: '/contact' },
 ]

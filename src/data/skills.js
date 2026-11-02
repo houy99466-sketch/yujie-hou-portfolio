@@ -1,95 +1,377 @@
 export const skillGroups = [
   {
-    id: 'autonomous-systems',
-    index: '01',
-    title: '自主系统',
-    description: '从环境感知、路径规划到飞控通信的自主机器人工作流。',
-    skills: ['ROS2 导航工作流', '环境感知', 'A* 路径规划', 'DWA 避障', 'YOLO 目标检测', 'MAVLink', 'MAVROS', 'ArduPilot'],
-    evidence: [
-      { label: '无人机-无人船协同自主系统', href: '/systems/uav-usv' },
+    "id": "embedded-development",
+    "index": "01",
+    "title": "嵌入式开发",
+    "description": "编写控制程序，完成传感器采集、执行器驱动、串口协议设计与软硬件联调。",
+    "layers": [
+      {
+        "label": "开发语言",
+        "items": [
+          "C/C++"
+        ]
+      },
+      {
+        "label": "开发方法",
+        "items": [
+          "传感器数据采集",
+          "PWM 驱动",
+          "串口协议设计",
+          "指令校验与超时保护",
+          "软硬件联调"
+        ]
+      }
     ],
+    "evidence": [
+      {
+        "label": "多通道热控仪",
+        "href": "/systems/thermal-control"
+      },
+      {
+        "label": "Quest 3 遥操作",
+        "href": "/systems/quest-teleoperation"
+      }
+    ]
   },
   {
-    id: 'control-estimation',
-    index: '02',
-    title: '控制与估计',
-    description: '反馈控制、参数整定与状态估计在真实原型中的实现。',
-    skills: ['反馈控制', 'PID', '自整定 PID', 'MPC', 'Lambda 整定', '卡尔曼滤波'],
-    evidence: [
-      { label: '多通道热测量与控温仪', href: '/systems/thermal-control' },
-      { label: '无人机-无人船协同自主系统', href: '/systems/uav-usv' },
+    "id": "planning-control",
+    "index": "02",
+    "title": "规划与运动控制",
+    "description": "应用路径规划、局部避障与强化学习方法，结合反馈控制和状态估计完成系统调参。",
+    "layers": [
+      {
+        "label": "规划与学习",
+        "items": [
+          "A* 路径规划",
+          "DWA 避障",
+          "SAC 强化学习应用"
+        ]
+      },
+      {
+        "label": "控制与估计",
+        "items": [
+          "PID / 自整定 PID",
+          "Lambda 整定",
+          "积分抗饱和",
+          "卡尔曼滤波"
+        ]
+      }
     ],
+    "evidence": [
+      {
+        "label": "无人机—无人船协同系统",
+        "href": "/systems/uav-usv"
+      },
+      {
+        "label": "多通道热控仪",
+        "href": "/systems/thermal-control"
+      }
+    ]
   },
   {
-    id: 'embedded-integration',
-    index: '03',
-    title: '嵌入式与集成',
-    description: '固件、传感器、执行器与上位机之间的完整调试链路。',
-    skills: ['STM32H743', 'C/C++', 'Python', 'ADC/PWM', '传感器接口', '硬件接线', '系统调试'],
-    evidence: [
-      { label: '多通道热测量与控温仪', href: '/systems/thermal-control' },
-      { label: '无人机-无人船协同自主系统', href: '/systems/uav-usv' },
+    "id": "robot-integration",
+    "index": "03",
+    "title": "机器人系统集成",
+    "description": "在 Linux 与 ROS2 环境下对接传感器、机载计算、飞控和上位机，组织控制指令与状态回传。",
+    "layers": [
+      {
+        "label": "环境与中间件",
+        "items": [
+          "Linux",
+          "ROS2",
+          "MAVROS"
+        ]
+      },
+      {
+        "label": "通信协议",
+        "items": [
+          "MAVLink"
+        ]
+      }
     ],
+    "evidence": [
+      {
+        "label": "无人机—无人船协同系统",
+        "href": "/systems/uav-usv"
+      },
+      {
+        "label": "鲸途智航",
+        "href": "/systems/jingtuzhihang"
+      }
+    ]
   },
   {
-    id: 'simulation-ai',
-    index: '04',
-    title: '仿真与 AI 工具',
-    description: '科学计算、沉浸式交互与 AI 原生工作流的组合。',
-    skills: ['PyTorch', '残差网络与消融实验', 'MoGe-2 / DA3 推理', 'Unity', 'Meta Quest 3', 'WebXR', 'PINN 相关计算', 'XR Interaction Toolkit'],
-    evidence: [
-      { label: '聚变托卡马克 VR 数字孪生', href: '/systems/vr-digital-twin' },
-      { label: 'HL-2A 残差学习', href: '/systems/physics-residual-learning' },
-      { label: 'Quest 3 遥操作', href: '/systems/quest-teleoperation' },
+    "id": "perception-learning",
+    "index": "04",
+    "title": "视觉感知与深度学习",
+    "description": "接入目标检测、单目几何推理与视觉追踪，完成神经网络训练、消融实验和误差评估。",
+    "layers": [
+      {
+        "label": "语言与框架",
+        "items": [
+          "Python",
+          "PyTorch",
+          "OpenCV",
+          "MediaPipe"
+        ]
+      },
+      {
+        "label": "模型与方法",
+        "items": [
+          "YOLOv8 目标检测",
+          "单目深度与几何推理",
+          "神经网络残差建模",
+          "消融实验与误差评估"
+        ]
+      }
     ],
+    "evidence": [
+      {
+        "label": "HL-2A 残差学习",
+        "href": "/systems/physics-residual-learning"
+      },
+      {
+        "label": "Quest 3 三维感知",
+        "href": "/systems/quest-teleoperation"
+      },
+      {
+        "label": "iFocus 视觉追踪",
+        "href": "/systems/ifocus"
+      }
+    ]
   },
+  {
+    "id": "interaction-applications",
+    "index": "05",
+    "title": "交互与应用开发",
+    "description": "构建三维展示、遥操作和多端应用，将视觉与语言模型输出组织为结构化状态和机器人动作流程。",
+    "layers": [
+      {
+        "label": "三维与交互",
+        "items": [
+          "Unity",
+          "WebXR"
+        ]
+      },
+      {
+        "label": "后端框架",
+        "items": [
+          "FastAPI",
+          "Flask"
+        ]
+      },
+      {
+        "label": "接口与通信",
+        "items": [
+          "HTTP API",
+          "WebSocket",
+          "视觉 / 语言模型 API 集成"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "label": "聚变 VR 数字孪生",
+        "href": "/systems/vr-digital-twin"
+      },
+      {
+        "label": "EmoTender",
+        "href": "/systems/emotender"
+      },
+      {
+        "label": "iFocus",
+        "href": "/systems/ifocus"
+      }
+    ]
+  }
 ]
 
 export const skillGroupsEn = [
   {
-    id: 'autonomous-systems',
-    index: '01',
-    title: 'Autonomous Systems',
-    description: 'Autonomous robotics workflows from environmental perception and path planning to flight-controller communication.',
-    skills: ['ROS2 navigation workflows', 'Environmental perception', 'A* path planning', 'DWA obstacle avoidance', 'YOLO object detection', 'MAVLink', 'MAVROS', 'ArduPilot'],
-    evidence: [
-      { label: 'UAV-USV Cooperative Autonomous System', href: '/systems/uav-usv' },
+    "id": "embedded-development",
+    "index": "01",
+    "title": "Embedded Development",
+    "description": "Develop control programs, acquire sensor data, drive actuators, design serial protocols, and integrate software with hardware.",
+    "layers": [
+      {
+        "label": "Language",
+        "items": [
+          "C/C++"
+        ]
+      },
+      {
+        "label": "Methods",
+        "items": [
+          "Sensor data acquisition",
+          "PWM actuation",
+          "Serial protocol design",
+          "Command validation & timeout protection",
+          "Hardware / software integration"
+        ]
+      }
     ],
+    "evidence": [
+      {
+        "label": "Thermal Controller",
+        "href": "/systems/thermal-control"
+      },
+      {
+        "label": "Quest 3 Teleoperation",
+        "href": "/systems/quest-teleoperation"
+      }
+    ]
   },
   {
-    id: 'control-estimation',
-    index: '02',
-    title: 'Control & Estimation',
-    description: 'Feedback control, parameter tuning, and state estimation implemented in physical prototypes.',
-    skills: ['Feedback control', 'PID', 'Auto-tuning PID', 'MPC', 'Lambda tuning', 'Kalman filtering'],
-    evidence: [
-      { label: 'Multi-Channel Thermal Measurement & Control Instrument', href: '/systems/thermal-control' },
-      { label: 'UAV-USV Cooperative Autonomous System', href: '/systems/uav-usv' },
+    "id": "planning-control",
+    "index": "02",
+    "title": "Planning & Motion Control",
+    "description": "Apply path planning, local obstacle avoidance, and reinforcement learning alongside feedback control and state estimation.",
+    "layers": [
+      {
+        "label": "Planning & learning",
+        "items": [
+          "A* path planning",
+          "DWA obstacle avoidance",
+          "SAC reinforcement learning applications"
+        ]
+      },
+      {
+        "label": "Control & estimation",
+        "items": [
+          "PID / auto-tuning PID",
+          "Lambda tuning",
+          "Integral anti-windup",
+          "Kalman filtering"
+        ]
+      }
     ],
+    "evidence": [
+      {
+        "label": "UAV-USV Cooperative System",
+        "href": "/systems/uav-usv"
+      },
+      {
+        "label": "Thermal Controller",
+        "href": "/systems/thermal-control"
+      }
+    ]
   },
   {
-    id: 'embedded-integration',
-    index: '03',
-    title: 'Embedded Systems & Integration',
-    description: 'End-to-end debugging across firmware, sensors, actuators, and host applications.',
-    skills: ['STM32H743', 'C/C++', 'Python', 'ADC/PWM', 'Sensor interfaces', 'Hardware wiring', 'System debugging'],
-    evidence: [
-      { label: 'Multi-Channel Thermal Measurement & Control Instrument', href: '/systems/thermal-control' },
-      { label: 'UAV-USV Cooperative Autonomous System', href: '/systems/uav-usv' },
+    "id": "robot-integration",
+    "index": "03",
+    "title": "Robotics System Integration",
+    "description": "Connect sensors, onboard computing, flight controllers, and host applications in Linux and ROS2 environments.",
+    "layers": [
+      {
+        "label": "Environment & middleware",
+        "items": [
+          "Linux",
+          "ROS2",
+          "MAVROS"
+        ]
+      },
+      {
+        "label": "Protocol",
+        "items": [
+          "MAVLink"
+        ]
+      }
     ],
+    "evidence": [
+      {
+        "label": "UAV-USV Cooperative System",
+        "href": "/systems/uav-usv"
+      },
+      {
+        "label": "Jingtu Zhihang",
+        "href": "/systems/jingtuzhihang"
+      }
+    ]
   },
   {
-    id: 'simulation-ai',
-    index: '04',
-    title: 'Simulation & AI Tools',
-    description: 'A combination of scientific computing, immersive interaction, and AI-native workflows.',
-    skills: ['PyTorch', 'Residual networks & ablation', 'MoGe-2 / DA3 inference', 'Unity', 'Meta Quest 3', 'WebXR', 'PINN-related computing', 'XR Interaction Toolkit'],
-    evidence: [
-      { label: 'Fusion Tokamak VR Digital Twin', href: '/systems/vr-digital-twin' },
-      { label: 'HL-2A Residual Learning', href: '/systems/physics-residual-learning' },
-      { label: 'Quest 3 Teleoperation', href: '/systems/quest-teleoperation' },
+    "id": "perception-learning",
+    "index": "04",
+    "title": "Visual Perception & Deep Learning",
+    "description": "Integrate object detection, monocular geometry inference, and visual tracking; train neural networks and evaluate ablations and errors.",
+    "layers": [
+      {
+        "label": "Language & libraries",
+        "items": [
+          "Python",
+          "PyTorch",
+          "OpenCV",
+          "MediaPipe"
+        ]
+      },
+      {
+        "label": "Models & methods",
+        "items": [
+          "YOLOv8 object detection",
+          "Monocular depth & geometry inference",
+          "Residual neural-network modeling",
+          "Ablation & error evaluation"
+        ]
+      }
     ],
+    "evidence": [
+      {
+        "label": "HL-2A Residual Learning",
+        "href": "/systems/physics-residual-learning"
+      },
+      {
+        "label": "Quest 3 Perception",
+        "href": "/systems/quest-teleoperation"
+      },
+      {
+        "label": "iFocus Visual Tracking",
+        "href": "/systems/ifocus"
+      }
+    ]
   },
+  {
+    "id": "interaction-applications",
+    "index": "05",
+    "title": "Interaction & Application Development",
+    "description": "Build 3D interfaces, teleoperation, and multi-device applications, mapping visual and language-model outputs to structured states and robot action workflows.",
+    "layers": [
+      {
+        "label": "3D & interaction",
+        "items": [
+          "Unity",
+          "WebXR"
+        ]
+      },
+      {
+        "label": "Backend frameworks",
+        "items": [
+          "FastAPI",
+          "Flask"
+        ]
+      },
+      {
+        "label": "APIs & communication",
+        "items": [
+          "HTTP API",
+          "WebSocket",
+          "Vision / language-model API integration"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "label": "Fusion VR Digital Twin",
+        "href": "/systems/vr-digital-twin"
+      },
+      {
+        "label": "EmoTender",
+        "href": "/systems/emotender"
+      },
+      {
+        "label": "iFocus",
+        "href": "/systems/ifocus"
+      }
+    ]
+  }
 ]
 
 export function getSkillGroups(language = 'zh') {

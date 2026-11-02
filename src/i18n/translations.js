@@ -14,7 +14,7 @@ export const translations = {
       profile: '经历与成果',
     },
     home: {
-      role: '机器人、嵌入式控制与深度学习',
+      role: '机器人嵌入式开发 · 运动控制 · 感知与系统集成',
       statement: '从真实无人系统与 STM32 固件，到 Quest 3 遥操作、三维感知与 PyTorch 建模，让软件、算法与执行器协同工作。',
       exploreSystems: '查看工程系统',
       welcome: '欢迎交流',
@@ -59,7 +59,8 @@ export const translations = {
       verified: '已经验证',
       limitations: '当前边界',
       related: '其他工程系统',
-      stack: '技术栈',
+      stack: '软件与算法',
+      platforms: '平台与设备',
       flowSuffix: '系统流程',
     },
     workflowsPage: {
@@ -83,12 +84,12 @@ export const translations = {
       related: '其他 AI 工具流',
     },
     skillsPage: {
-      title: '技能图谱',
-      description: '不使用百分比和星级。每组能力都来自中文简历，并通过真实项目说明它在哪里被使用。',
-      aside: '4 组能力 · 项目证据驱动',
-      treeLabel: '技能树',
-      trunk: '从感知与控制到交互和表达',
-      evidence: '使用证据',
+      title: '技术能力',
+      description: '围绕嵌入式开发、规划控制、机器人集成、视觉学习与交互开发，展示实际使用的方法、开发工具和通信协议。',
+      aside: '5 个方向 · 方法 / 工具 / 协议',
+      treeLabel: '技术能力分类',
+      trunk: '嵌入式开发、运动控制与系统集成',
+      evidence: '项目实践',
     },
     profilePage: {
       title: '经历与成果',
@@ -127,7 +128,7 @@ export const translations = {
     routeTitles: {
       systems: '工程系统',
       workflows: 'AI 工具流',
-      skills: '技能图谱',
+      skills: '技术能力',
       profile: '经历与成果',
       contact: '欢迎联系',
     },
@@ -147,7 +148,7 @@ export const translations = {
       profile: 'Experience & Achievements',
     },
     home: {
-      role: 'Robotics, Embedded Control & Deep Learning',
+      role: 'Embedded Robotics · Motion Control · Perception & Integration',
       statement: 'From physical autonomous systems and STM32 firmware to Quest 3 teleoperation, 3D perception, and PyTorch modeling, I connect software, algorithms, and actuators.',
       exploreSystems: 'Explore engineering systems',
       welcome: 'Get in touch',
@@ -192,7 +193,8 @@ export const translations = {
       verified: 'Validated',
       limitations: 'Current boundaries',
       related: 'Other engineering systems',
-      stack: 'Technology stack',
+      stack: 'Software & algorithms',
+      platforms: 'Platforms & devices',
       flowSuffix: ' system flow',
     },
     workflowsPage: {
@@ -216,11 +218,11 @@ export const translations = {
       related: 'Other AI workflows',
     },
     skillsPage: {
-      title: 'Capability Map',
-      description: 'No percentages or star ratings. Every capability comes from documented experience and links to a project where it was applied.',
-      aside: '4 capability groups · Evidence from real projects',
-      treeLabel: 'Skill tree',
-      trunk: 'From perception and control to interaction and communication',
+      title: 'Technical Skills',
+      description: 'Methods, development tools, and communication protocols used across embedded development, planning and control, robotics integration, perception, and interactive applications.',
+      aside: '5 areas · Methods / Tools / Protocols',
+      treeLabel: 'Technical skill categories',
+      trunk: 'Embedded development, motion control, and system integration',
       evidence: 'Applied in',
     },
     profilePage: {
@@ -260,7 +262,7 @@ export const translations = {
     routeTitles: {
       systems: 'Engineering Systems',
       workflows: 'AI Workflows',
-      skills: 'Capability Map',
+      skills: 'Technical Skills',
       profile: 'Experience & Achievements',
       contact: 'Get in Touch',
     },

@@ -1058,6 +1058,9 @@ main:focus {
   font-weight: 700;
 }
 
+.project-technology-label { margin: 30px 0 0; font-size: 14px; }
+.project-technology-label + .stack-line { margin-top: 12px; }
+
 .numbered-evidence {
   margin: 0;
   padding: 0;
@@ -1215,7 +1218,7 @@ main:focus {
 }
 
 .skills-trunk {
-  grid-row: 1 / span 4;
+  grid-row: 1 / span 5;
   align-self: stretch;
   padding: 30px;
   background: var(--ink);
@@ -1294,6 +1297,11 @@ main:focus {
   font-size: 11px;
   font-weight: 700;
 }
+
+.skill-layers { display: grid; gap: 18px; margin: 24px 0 0 72px; }
+.skill-layer { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; align-items: start; }
+.skill-layer h3 { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.skill-layer .skill-nodes { margin: 0; }
 
 .skill-evidence {
   display: flex;
@@ -2112,9 +2120,12 @@ main:focus {
   }
 
   .skill-nodes,
+  .skill-layers,
   .skill-evidence {
     margin-left: 0;
   }
+
+  .skill-layer { grid-template-columns: 1fr; gap: 8px; }
 
   .profile-grid {
     gap: 64px;

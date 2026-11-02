@@ -12,7 +12,7 @@ export function SkillsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Capability Map"
+        eyebrow="Technical Skills"
         title={copy.skillsPage.title}
         description={copy.skillsPage.description}
         aside={copy.skillsPage.aside}
@@ -32,11 +32,16 @@ export function SkillsPage() {
                 <p>{group.description}</p>
               </div>
             </div>
-            <ul className="skill-nodes">
-              {group.skills.map((skill) => (
-                <li key={skill}>{skill}</li>
+            <div className="skill-layers">
+              {group.layers.map((layer) => (
+                <div className="skill-layer" key={layer.label}>
+                  <h3>{layer.label}</h3>
+                  <ul className="skill-nodes">
+                    {layer.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
             <div className="skill-evidence">
               <span>{copy.skillsPage.evidence}</span>
               {group.evidence.map((item) => (

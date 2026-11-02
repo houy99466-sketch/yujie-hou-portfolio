@@ -29,7 +29,7 @@ export const profileSummary = {
   eyebrow: '经历与成果',
   title: '仍在学习，也持续把想法做成可验证的系统。',
   description:
-    '目前就读于中山大学中法核工程与技术学院，关注机器人嵌入式软件、感知与控制算法。通过真实无人系统、Quest 3 遥操作与 PyTorch 建模积累工程经验，也关注强化学习与运动控制的结合。',
+    '目前就读于中山大学中法核工程与技术学院，关注机器人嵌入式软件、感知与控制算法。通过真实无人系统、Quest 3 遥操作与 PyTorch 建模积累工程经验，在无人船项目中应用 SAC 强化学习算法。',
 }
 
 export const educationEn = [
@@ -62,7 +62,7 @@ export const honorsEn = [
 export const profileSummaryEn = {
   eyebrow: 'Experience & Achievements',
   title: 'Still learning, while continuing to turn ideas into testable systems.',
-  description: 'I study at Sun Yat-sen University and focus on embedded robotics, perception, and control algorithms. My experience includes physical autonomous systems, Quest 3 teleoperation, and PyTorch modeling. I am also interested in reinforcement learning for motion control.',
+  description: 'I study at Sun Yat-sen University and focus on embedded robotics, perception, and control algorithms. My experience includes physical autonomous systems, Quest 3 teleoperation, and PyTorch modeling. I have also applied SAC reinforcement learning in the USV project.',
 }
 
 export const publicExperience = {

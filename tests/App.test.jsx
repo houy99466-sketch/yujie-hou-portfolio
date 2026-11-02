@@ -43,7 +43,7 @@ describe('multi-page portfolio', () => {
     ['/systems/emotender', 'EmoTender: Emotion-Aware Bartending Robot', 'Project lead and technical architecture design'],
     ['/systems/ifocus', 'iFocus: Physical AI System for Attention State Management', 'PC-side technical architecture and attention detection pipeline development'],
     ['/ai-workflows/smart-schedule', 'Feishu Smart Calendar', 'Natural-language schedule input'],
-    ['/skills', 'Capability Map', 'Autonomous Systems'],
+    ['/skills', 'Technical Skills', 'Embedded Development'],
     ['/profile', 'Experience & Achievements', 'Team lead'],
     ['/contact', 'Get in Touch', 'Sun Yat-sen University Sino-French Institute of Nuclear Engineering and Technology & School of Business'],
   ])('restores English content on %s', async (path, heading, proof) => {
@@ -77,7 +77,7 @@ describe('multi-page portfolio', () => {
     )
     expect(within(navigation).getByRole('link', { name: '工程系统' })).toBeInTheDocument()
     expect(within(navigation).getByRole('link', { name: 'AI 工具流' })).toBeInTheDocument()
-    expect(within(navigation).getByRole('link', { name: '技能图谱' })).toBeInTheDocument()
+    expect(within(navigation).getByRole('link', { name: '技术能力' })).toBeInTheDocument()
     expect(within(navigation).getByRole('link', { name: '经历与成果' })).toBeInTheDocument()
     expect(within(navigation).getByRole('link', { name: '欢迎联系' })).toHaveAttribute(
       'href',
@@ -250,19 +250,22 @@ describe('multi-page portfolio', () => {
     expect(screen.getByRole('heading', { level: 2, name: '项目价值' })).toBeInTheDocument()
   })
 
-  test('builds an evidence-linked skill tree from the Chinese resume', () => {
+  test('separates methods, tools, and protocols without listing device models as skills', () => {
     renderAt('/skills')
 
-    expect(screen.getByRole('heading', { level: 1, name: '技能图谱' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: '自主系统' })).toBeInTheDocument()
-    expect(screen.getByText('ROS2 导航工作流')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: '技术能力' })).toBeInTheDocument()
+    for (const name of ['嵌入式开发', '规划与运动控制', '机器人系统集成', '视觉感知与深度学习', '交互与应用开发']) {
+      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
+    }
+    expect(screen.getByRole('heading', { level: 3, name: '开发语言' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3, name: '通信协议' })).toBeInTheDocument()
+    expect(screen.getByText('SAC 强化学习应用')).toBeInTheDocument()
+    expect(screen.getByText('PyTorch')).toBeInTheDocument()
     expect(screen.getByText('MAVROS')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: '控制与估计' })).toBeInTheDocument()
-    expect(screen.getByText('自整定 PID')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: '嵌入式与集成' })).toBeInTheDocument()
-    expect(screen.getByText('STM32H743')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: '仿真与 AI 工具' })).toBeInTheDocument()
-    expect(screen.getByText('XR Interaction Toolkit')).toBeInTheDocument()
+    expect(screen.queryByText('STM32H743')).not.toBeInTheDocument()
+    expect(screen.queryByText('Meta Quest 3')).not.toBeInTheDocument()
+    expect(screen.queryByText('ArduPilot')).not.toBeInTheDocument()
+    expect(screen.queryByText('MPC')).not.toBeInTheDocument()
   })
 
   test('keeps education, honors, public contact, and portfolio download on the profile page', () => {
