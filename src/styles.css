@@ -2158,3 +2158,22 @@ main:focus {
     animation-iteration-count: 1 !important;
   }
 }
+
+.honor-detail { margin: 8px 0 0; }
+.honor-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.honor-media figure { margin: 0; }
+.honor-media a { display: block; }
+.honor-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.honor-media figcaption { margin-top: 4px; font-size: 12px; }

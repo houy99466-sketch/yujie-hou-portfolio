@@ -268,6 +268,22 @@ describe('multi-page portfolio', () => {
     expect(screen.queryByText('MPC')).not.toBeInTheDocument()
   })
 
+  test('shows the bilingual FEAI award and links to its evidence', () => {
+    renderAt('/profile')
+    expect(screen.getByText('FEAI 2026 优秀论文奖（三等奖）')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '优秀论文奖证书' })).toHaveAttribute(
+      'href',
+      '/assets/feai-2026-award-certificate.jpg',
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'English' }))
+    expect(screen.getByText('FEAI 2026 Outstanding Paper Award (Third Prize)')).toBeInTheDocument()
+    expect(screen.getByText('First author · December 12, 2026')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Presenting at FEAI 2026' })).toHaveAttribute(
+      'href',
+      '/assets/feai-2026-presentation.jpg',
+    )
+  })
+
   test('keeps education, honors, public contact, and portfolio download on the profile page', () => {
     renderAt('/profile')
 

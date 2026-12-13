@@ -1,3 +1,8 @@
+const feaiMedia = {
+  certificate: '/assets/feai-2026-award-certificate.jpg',
+  presentation: '/assets/feai-2026-presentation.jpg',
+}
+
 export const education = [
   {
     institution: '中山大学',
@@ -15,6 +20,15 @@ export const honors = [
   { title: '国创赛省赛银奖及以上（赛事进行中）', role: '鲸途智航项目技术负责人' },
   { title: '小米黑客松高校赛区 10 强', role: 'EmoTender 项目统筹 / 技术架构设计' },
   { title: '华数杯数学建模比赛国家三等奖' },
+  {
+    title: 'FEAI 2026 优秀论文奖（三等奖）',
+    role: '第一作者 · 2026 年 12 月 12 日',
+    detail: '在 FEAI 2026 作 HL-2A 托卡马克电子温度剖面反演研究报告。',
+    media: [
+      { src: feaiMedia.certificate, label: '优秀论文奖证书' },
+      { src: feaiMedia.presentation, label: 'FEAI 2026 会议报告现场' },
+    ],
+  },
   {
     title: '2026 年第六届全国大学生高电压与等离子体科技创新竞赛二等奖',
     role: '团队负责人',
@@ -49,6 +63,15 @@ export const honorsEn = [
   { title: 'Provincial Silver or above secured in the innovation competition (ongoing)', role: 'Jingtu Zhihang project technical lead' },
   { title: 'Xiaomi Hackathon University Division — Top 10', role: 'EmoTender project lead / technical architecture' },
   { title: 'Third Prize, Huashu Cup National Mathematical Modeling Competition' },
+  {
+    title: 'FEAI 2026 Outstanding Paper Award (Third Prize)',
+    role: 'First author · December 12, 2026',
+    detail: 'Presented research on HL-2A tokamak electron temperature profile inversion at FEAI 2026.',
+    media: [
+      { src: feaiMedia.certificate, label: 'Outstanding Paper Award certificate' },
+      { src: feaiMedia.presentation, label: 'Presenting at FEAI 2026' },
+    ],
+  },
   {
     title: 'Second Prize, 6th National College Student High Voltage and Plasma Science & Technology Innovation Competition, 2026',
     role: 'Team lead',

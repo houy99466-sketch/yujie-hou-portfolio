@@ -48,6 +48,19 @@ export function ProfilePage() {
                 <div>
                   <strong>{honor.title}</strong>
                   {honor.role ? <small>{honor.role}</small> : null}
+                  {honor.detail ? <p className="honor-detail">{honor.detail}</p> : null}
+                  {honor.media ? (
+                    <div className="honor-media">
+                      {honor.media.map(({ src, label }) => (
+                        <figure key={src}>
+                          <a href={src}>
+                            <img src={src} alt={label} loading="lazy" decoding="async" />
+                          </a>
+                          <figcaption>{label}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </li>
             ))}
