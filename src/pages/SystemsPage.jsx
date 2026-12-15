@@ -6,6 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext.jsx'
 
 const topics = [
   { zh: '全部', en: 'All' },
+  {zh:'双臂协同',en:'Dual arms',slugs:['yunchi']},
   { zh: '自主系统', en: 'Autonomy', slugs: ['jingtuzhihang', 'uav-usv'] },
   { zh: '机器人交互', en: 'Robot interaction', slugs: ['quest-teleoperation', 'ifocus', 'emotender'] },
   { zh: '聚变与测控', en: 'Fusion & instrumentation', slugs: ['physics-residual-learning', 'thermal-control', 'vr-digital-twin'] },

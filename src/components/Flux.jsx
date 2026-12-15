@@ -80,6 +80,6 @@ export function Flux() {
       <path d="M69 80h14m-7-7v14m594 426h14m-7-7v14M369 300h22m-11-11v22"/>
     </svg>
     <canvas width="1520" height="1200" ref={ref}/>
-    <span>FIG. 01 &nbsp; / &nbsp; TOKAMAK</span>
+    <span>FIG. 02 &nbsp; / &nbsp; TOKAMAK</span>
   </div>
 }

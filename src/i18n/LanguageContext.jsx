@@ -7,9 +7,9 @@ const SUPPORTED_LANGUAGES = new Set(['zh', 'en'])
 const LanguageContext = createContext(null)
 
 function getInitialLanguage() {
-  if (typeof window === 'undefined') return 'zh'
+  if (typeof window === 'undefined') return 'en'
   const storedLanguage = window.localStorage.getItem(STORAGE_KEY)
-  return SUPPORTED_LANGUAGES.has(storedLanguage) ? storedLanguage : 'zh'
+  return SUPPORTED_LANGUAGES.has(storedLanguage) ? storedLanguage : 'en'
 }
 
 export function LanguageProvider({ children }) {

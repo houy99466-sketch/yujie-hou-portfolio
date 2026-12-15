@@ -1,170 +1,276 @@
-// Public project updates. Confidential laboratory work is intentionally excluded.
-export const octoberSystems = [
-  {
-    slug: 'jingtuzhihang',
-    title: '鲸途智航：小型船艇水面自主驾驶系统',
-    shortTitle: '鲸途智航',
-    category: '国创赛 / 水面自主驾驶',
-    tagline: '面向深远海探测，连接感知、决策、控制与船艇系统集成。',
-    summary: '作为国创赛项目技术负责人，围绕小型船艇水面自主驾驶，梳理融合感知、决策规划、自适应运动控制和模块化智驾套件的技术架构。',
-    outcome: '已确定省赛银奖及以上，赛事仍在进行，最终奖项以赛事结果为准。',
-    role: '国创赛项目技术负责人；负责感知、规划、控制与套件架构相关技术内容。',
-    image: '/assets/jingtuzhihang-kit.webp',
-    imageFit: 'contain',
-    imageAlt: '鲸途智航参赛 PPT 中的船控主机、通信模块与地面站示意',
-    architectureImage: '/assets/jingtuzhihang-kit.webp',
-    architectureAlt: '参赛材料中的套件方案：船控主机、船载通信模块与船控 GCS。图中功能描述为团队系统方案。',
-    facts: ['项目技术负责人', '省赛银奖及以上', '赛事进行中'],
-    stack: ['多源融合感知', '路径规划', '运动控制'],
-    platforms: ['船控主机', '船载通信模块', 'GCS 地面站'],
-    challenge: '小型船艇的探测任务需要把环境感知、路径决策、运动控制、通信与地面站连接起来，并清楚区分系统能力、个人职责和后续集成方向。',
-    flow: ['环境感知', '决策 / 路径规划', '运动控制', '船控主机', '船艇执行 / 状态回传'],
-    contributions: [
-      '担任项目技术负责人，负责省赛技术内容与系统架构梳理。',
-      '组织融合感知、水动力学决策规划和运动控制的技术说明，明确模块之间的输入输出关系。',
-      '梳理船控主机、通信模块与 GCS 地面站构成的模块化套件及集成流程。',
-      '核对技术材料中的实现范围，将当前方案与未来集成方向分开呈现。',
-    ],
-    evidence: [
-      '已完成省赛技术模块材料与架构说明。',
-      '项目已确定省赛银奖及以上，赛事仍在进行。',
-      '本页套件图与航行测试画面来自项目参赛 PPT。',
-    ],
-    limitations: [
-      '页面展示团队项目方案；团队全部算法、产品与测试成果不等同于个人独立完成。',
-      '氢能为未来可集成方向，不作为本人或团队自研核心技术展示。',
-      '赛事尚未结束，最终奖项尚未公布。',
-    ],
-    gallery: [{ src: '/assets/jingtuzhihang-navigation.webp', alt: '参赛材料中的无人船自主航行测试画面', caption: '参赛 PPT 中的航行测试画面，用于说明团队系统场景。' }],
-    links: [],
-  },
-  {
-    slug: 'quest-teleoperation',
-    title: 'Quest 3 小车遥操作与单目三维感知',
-    shortTitle: 'Quest 3 遥操作',
-    category: '机器人遥操作 / 嵌入式 / 深度学习',
-    tagline: '把头显、手柄、云台与单目几何推理连接到同一条工程链路。',
-    summary: '基于 Quest 3 / WebXR、PC 网关与 STM32，实现双手柄控制、头部姿态驱动双轴云台，并接入 MoGe-2 / DA3 单目几何估计与三维显示。',
-    outcome: '完成固件烧录、控制协议验证和 GPU 推理测试；双轴头部跟随已有真机确认。',
-    role: '遥操作链路、STM32 固件、PC 桥接与单目三维显示开发实践。',
-    image: '/assets/quest-monocular-depth.webp',
-    imageFit: 'contain',
-    imageAlt: '小车摄像头实拍输入与 MoGe-2 单目深度估计对照',
-    architectureImage: '/assets/quest-monocular-depth.webp',
-    architectureAlt: '同一帧 RGB 输入与估计深度。颜色表示模型推断的相对几何，不是标定后的真实距离。',
-    facts: ['STM32 固件', '头部跟随真机确认', 'MoGe-2 / DA3'],
-    stack: ['C/C++', 'Python', 'WebXR', 'WebSocket', 'PyTorch', 'MoGe-2', 'DA3'],
-    platforms: ['STM32F103', 'ESP32-S3', 'Meta Quest 3', 'USB 摄像头'],
-    challenge: '遥操作既要保持头显输入与执行器响应连贯，也要处理失联停止、状态恢复和视觉帧积压；单目三维显示还需要保持图像与几何对应。',
-    flow: ['Quest 3 手柄 / 姿态', 'WebXR / PC 网关', 'STM32 / PWM', '摄像头', 'GPU 几何推理', 'Quest 三维显示'],
-    contributions: [
-      '将双手柄输入映射到双路电机 PWM 与云台，设计校验协议、中立输入启用、陈旧输入剔除和失联停止。',
-      '将 WebXR 四元数映射为双轴云台绝对脉宽目标，实现限位、平滑、速度约束和参考姿态校准。',
-      '接入 USB 摄像头、MoGe-2 与 DA3，完成彩色点云、纹理网格和左右眼视图显示。',
-      '实现同帧图像与几何更新、深度边界过滤、陈旧画面剔除；编译 ESP32-S3 无线控制桥与摄像头固件。',
-    ],
-    evidence: [
-      'STM32 固件已烧录并验证握手、校验错误停止与 350 ms 超时停止；头部跟随两轴已有真机确认。',
-      'RTX 4060 Laptop 上，六张输入的单帧推理中位数：MoGe-2 47.36 ms，DA3 35.71 ms；模型设置不同，计时不含采集、传输和显示。',
-      '完成真实图像输入、彩色点云导出及电脑浏览器三维查看。',
-    ],
-    limitations: [
-      '当前底盘为开环 PWM；尚未完成编码器闭环轮速控制。',
-      '单目估计尚未标定米制距离，不将可见表面重建写作 SLAM 或完整地图。',
-      'ESP32 无线固件编译与离线回环已通过，无线端到端硬件链路待验收。',
-    ],
-    links: [],
-  },
-  {
-    slug: 'physics-residual-learning',
-    title: 'HL-2A 电子温度剖面残差学习',
-    shortTitle: '物理基准与残差网络',
-    category: '深度学习 / 科学机器学习',
-    tagline: '用固定物理基准与可训练修正项，研究神经网络如何近似诊断剖面。',
-    summary: '使用 PyTorch 将固定 ECE 基准与零初始化输出层的残差网络结合，开展输入消融、模型对照、多随机种子与预测区间评估。',
-    outcome: '单次放电留出测试对 IDA 标签的 RMSE 为 0.0030 keV，固定基准为 0.0305 keV。',
-    role: '神经网络建模、实验对照与结果分析。',
-    image: '/assets/physics-residual-framework.webp',
-    imageFit: 'contain',
-    imageAlt: '固定物理基准加零初始化残差网络的方法结构图',
-    architectureImage: '/assets/physics-residual-framework.webp',
-    architectureAlt: '方法结构示意：固定基准 P(x) 与残差网络修正项相加。本文结果对应 HL-2A 温度剖面任务。',
-    facts: ['PyTorch', '残差建模', '消融与不确定度评估'],
-    stack: ['Python', 'PyTorch', 'NumPy', '残差网络', '模型消融', '不确定度评估'],
-    challenge: '直接神经网络预测与带物理基准的残差建模需要在相同数据和评估口径下比较，避免把对诊断标签的近似误差解释成独立测量精度。',
-    flow: ['TS / ECE 输入', '训练集归一化', '固定 ECE 基准', '残差网络修正', '验证集选模', '留出段评估'],
-    contributions: [
-      '使用 4 个 TS 与 16 个 ECE 通道作为输入，将固定基准与零初始化残差网络结合。',
-      '实现网络训练与验证集选模，比较直接预测、线性修正、残差结构和物理约束。',
-      '开展输入消融、多随机种子、合成分布变化与预测区间覆盖率分析。',
-    ],
-    evidence: [
-      '训练代码、模型权重及分组实验指标保存在本地研究工程中。',
-      '主实验留出段对 IDA 输出的 RMSE 为 0.002992 keV，页面取四位小数显示。',
-    ],
-    limitations: [
-      '评价目标为 IDA 标签，结果不代表独立温度真值精度。',
-      '当前列出的温度剖面结果来自单次放电，未据此声称跨放电泛化或真实闭环控制。',
-    ],
-    links: [],
-  },
-]
+import { publicLinks } from './site.js'
 
-export const octoberSystemTranslationsEn = {
-  jingtuzhihang: {
-    title: 'Jingtu Zhihang: Autonomous Navigation for Small Surface Vessels',
-    shortTitle: 'Jingtu Zhihang',
-    category: 'Innovation Competition / Surface Autonomy',
-    tagline: 'Connecting perception, planning, control, and vessel integration for offshore exploration.',
-    summary: 'As the competition project technical lead, I organized the architecture and technical material for sensor fusion, planning, motion control, and a modular vessel autonomy kit.',
-    outcome: 'Provincial Silver or above is secured. The competition is ongoing; the final award is pending.',
-    role: 'Competition project technical lead, covering perception, planning, control, and kit architecture material.',
-    imageAlt: 'Vessel controller, communications module, and ground control station from the competition deck',
-    architectureAlt: 'Team system proposal from the competition deck: vessel controller, communications module, and GCS.',
-    facts: ['Project technical lead', 'Provincial Silver or above', 'Competition ongoing'],
-    stack: ['Sensor fusion', 'Path planning', 'Motion control'],
-    platforms: ['Vessel controller', 'Communications module', 'GCS'],
-    challenge: 'A small vessel exploration system must connect perception, planning, control, communications, and ground operations while keeping system capabilities and personal responsibilities explicit.',
-    flow: ['Perception', 'Decision / planning', 'Motion control', 'Vessel controller', 'Actuation / telemetry'],
-    contributions: ['Led the technical scope and architecture material for the provincial competition.', 'Organized technical descriptions for sensor fusion, hydrodynamic planning, and motion control.', 'Documented the controller, communications module, GCS, and integration workflow.', 'Separated the current system scope from future integration directions.'],
-    evidence: ['Completed the technical modules and architecture material for the provincial competition.', 'Provincial Silver or above is secured; the competition is ongoing.', 'The kit diagram and navigation test image are from the team competition deck.'],
-    limitations: ['This is a team project; all team algorithms, products, and tests are not presented as my independent work.', 'Hydrogen power is a possible future integration direction, not a claimed in-house core technology.', 'The final competition award has not been announced.'],
-    gallery: [{ src: '/assets/jingtuzhihang-navigation.webp', alt: 'Autonomous vessel navigation test image from the competition deck', caption: 'Team navigation test scenario shown in the competition deck.' }],
-  },
-  'quest-teleoperation': {
-    platforms: ['STM32F103', 'ESP32-S3', 'Meta Quest 3', 'USB camera'],
-    title: 'Quest 3 Teleoperation & Monocular 3D Perception',
-    shortTitle: 'Quest 3 Teleoperation',
-    category: 'Robot Teleoperation / Embedded Systems / Deep Learning',
-    tagline: 'Connecting headset input, controllers, a gimbal, and monocular geometry inference.',
-    summary: 'Built a Quest 3 / WebXR, PC gateway, and STM32 pipeline for controller input, head-driven gimbal control, and MoGe-2 / DA3 geometry estimation.',
-    outcome: 'Firmware flashing, protocol validation, and GPU inference tests completed; two-axis head tracking confirmed on hardware.',
-    role: 'Teleoperation pipeline, STM32 firmware, PC bridge, and monocular 3D display development.',
-    imageAlt: 'Camera RGB input beside MoGe-2 estimated depth',
-    architectureAlt: 'RGB input and estimated depth from the same frame. Colors show inferred geometry, not calibrated distance.',
-    facts: ['STM32 firmware', 'Head tracking verified', 'MoGe-2 / DA3'],
-    challenge: 'Teleoperation needs coherent input and actuation, safe handling of stale data and disconnects, and matching images with geometry without queuing old frames.',
-    flow: ['Quest input / pose', 'WebXR / PC gateway', 'STM32 / PWM', 'Camera', 'GPU geometry', 'Quest 3D display'],
-    contributions: ['Mapped both controllers to motor PWM and gimbal commands with checksums, neutral arming, and disconnect stops.', 'Mapped WebXR quaternions to two-axis absolute servo pulse targets with limits, smoothing, rate constraints, and calibration.', 'Integrated USB camera input, MoGe-2, DA3, colored point clouds, textured meshes, and per-eye rendering.', 'Implemented matched image/geometry updates and stale-frame rejection; built ESP32-S3 wireless bridge and camera firmware.'],
-    evidence: ['Flashed STM32 firmware and validated handshakes, checksum stops, and 350 ms timeouts; two-axis head tracking confirmed on hardware.', 'RTX 4060 Laptop median single-frame inference over six inputs: MoGe-2 47.36 ms, DA3 35.71 ms. Settings differ; capture, transfer, and display are excluded.', 'Completed real camera input, point cloud export, and browser-based 3D inspection.'],
-    limitations: ['Drive output is open-loop PWM, with no encoder-based closed-loop wheel-speed control.', 'Monocular depth is not metrically calibrated and is not presented as SLAM or a complete map.', 'Wireless firmware builds and offline loopback passed; end-to-end wireless hardware validation remains open.'],
-  },
-  'physics-residual-learning': {
-    title: 'Residual Learning for HL-2A Electron Temperature Profiles',
-    shortTitle: 'Physics Base & Residual Network',
-    category: 'Deep Learning / Scientific Machine Learning',
-    tagline: 'Combining a fixed physics base with a trainable correction to approximate diagnostic profiles.',
-    summary: 'Used PyTorch to combine a fixed ECE base with a zero-initialized residual output layer, with ablations, multi-seed experiments, and prediction interval evaluation.',
-    outcome: 'Held-out segment RMSE against IDA labels: 0.0030 keV, compared with 0.0305 keV for the fixed base.',
-    role: 'Neural-network modeling, controlled experiments, and result analysis.',
-    imageAlt: 'Fixed physics base plus a zero-initialized residual network',
-    architectureAlt: 'Fixed base P(x) plus a residual correction. Results discussed here concern the HL-2A temperature-profile task.',
-    facts: ['PyTorch', 'Residual modeling', 'Ablation & uncertainty evaluation'],
-    stack: ['Python', 'PyTorch', 'NumPy', 'Residual network', 'Ablation', 'Uncertainty evaluation'],
-    challenge: 'Direct prediction and residual learning need a shared evaluation protocol; agreement with diagnostic labels must not be interpreted as independent measurement accuracy.',
-    flow: ['TS / ECE inputs', 'Train-set normalization', 'Fixed ECE base', 'Residual correction', 'Validation selection', 'Held-out evaluation'],
-    contributions: ['Combined four TS and sixteen ECE inputs with a fixed base and zero-initialized residual output layer.', 'Implemented training and validation selection, comparing direct prediction, linear correction, residual structure, and physics constraints.', 'Ran input ablations, multi-seed experiments, synthetic distribution shifts, and prediction-interval coverage analysis.'],
-    evidence: ['Training code, weights, and grouped experiment metrics are retained in the local research project.', 'The main experiment RMSE against IDA output is 0.002992 keV, rounded to four decimal places on this page.'],
-    limitations: ['The target is an IDA label, not an independent temperature ground truth.', 'The reported temperature-profile results are from one discharge and do not establish cross-discharge generalization or closed-loop control.'],
-  },
+function featured(en) {
+  const t = (a, b) => (en ? a : b)
+  return [
+    {
+      slug: 'yunchi',
+      title: t('YunChi · Dual-arm scanning', '云尺 · 双臂自适应扫描'),
+      shortTitle: t('Two arms, one scan', '云尺 · 双臂协同扫描'),
+      category: t('Manipulation', '双臂操作'),
+      image: '/assets/yunchi.webp',
+      imageAlt: t('Two PiPER robots scanning a metal workpiece', '两台 PiPER 机械臂扫描工件'),
+      tagline: t(
+        'A laser scanner captures surface geometry. A second arm photographs the part. I coordinated both arms with a rotating table to revisit missing views.',
+        '激光扫描臂采集曲面几何，另一台机械臂拍摄外观。我协调双臂和转台运动，让平台能够按需返回漏扫区域。',
+      ),
+      role: t(
+        'Robot motion control and XDay presentation, three-person team',
+        '三人团队 · 机械臂控制与 XDay 路演汇报',
+      ),
+      facts: t(
+        ['AgileX Track Champion · Geek Camp 2026', '36 table positions', '3 acquisition trials'],
+        ['2026 深科创极客营 · 松灵赛道冠军', '36 个转台测位', '3 次重复采集'],
+      ),
+      stack: ['Inverse kinematics', 'ChArUco', 'Bundle adjustment', 'CAN', 'Python'],
+      platforms: ['AgileX PiPER'],
+      challenge: t(
+        'Starting two arms together did not synchronize their observations. Camera setup delayed the first frame, and independent waits shifted later views.',
+        '双臂同时启动时，相机初始化仍会推迟首帧采集。各自等待拍摄又会让后续视角错位。',
+      ),
+      outcome: t(
+        'Three repetitions of a two-round schedule each saved 20 images.',
+        '同一套双轮采集方案连续运行三次，每次均保存 20 张图像。',
+      ),
+      flow: t(
+        ['Identify gaps', 'Select viewpoints', 'Solve arm poses', 'Schedule arcs', 'Capture', 'Rescan'],
+        ['识别缺口', '选择视角', '反解位姿', '编排轨迹', '采集', '补扫'],
+      ),
+      contributions: t(
+        [
+          'Built CAN interfaces, a motion console and position control for two PiPER arms and a turntable.',
+          'Calibrated the wrist camera and converted teammate-selected views into executable trajectories within workspace limits.',
+          'Opened the camera before motion and distributed exposures across a shared arc duration.',
+        ],
+        [
+          '开发双臂 CAN 通信、位置控制、旋转台控制和调试台。',
+          '完成手眼标定，将队友选取的观测视角转化为满足工作空间约束的机械臂轨迹。',
+          '提前开启相机，按两臂共用的弧段时长安排拍摄时刻。',
+        ],
+      ),
+      evidence: t(
+        [
+          'Across three 12-round motion tests the largest absolute table readback error was 0.376°.',
+          'The team implemented automatic rescan planning for missing regions in the point cloud.',
+        ],
+        [
+          '三次十二轮运动测试覆盖 36 个测位，转台角度回读最大绝对偏差为 0.376°。',
+          '团队实现了根据点云缺失区域自动规划补扫轨迹。',
+        ],
+      ),
+      limitations: t(
+        [
+          'The angle measurement describes the turntable. Point-cloud accuracy requires a separate geometric reference.',
+        ],
+        ['角度偏差来自转台回读。点云几何精度需要单独的参照测量。'],
+      ),
+      links: [
+        {
+          label: t('Watch the XDay demonstration', '观看 XDay 实机演示'),
+          href: '/assets/yunchi.mp4',
+          kind: 'video',
+        },
+      ],
+    },
+    {
+      slug: 'jingtuzhihang',
+      title: t('Jingtu · Autonomous surface vessels', '鲸途智航 · 无人船自主控制'),
+      shortTitle: t('Holding station in a current', '水流扰动下的定点保持'),
+      category: t('Reinforcement learning', '强化学习'),
+      image: '/assets/uav-usv-cover.webp',
+      imageAlt: t('Surface vessel in a lake trial', '无人船湖面测试'),
+      tagline: t(
+        'I trained a boat to hold a waypoint in changing currents, then deployed the policy on its onboard computer.',
+        '我在持续变化的随机水流中训练定点保持策略，并将它部署到真实无人船上。',
+      ),
+      role: t('USV autonomy, controls and ground station integration', '无人船自主控制与地面站联调'),
+      facts: t(
+        ['Station keeping within about 0.5 m', 'Twin thrusters', 'Onboard inference'],
+        ['实船定点保持约 0.5 m 以内', '双推进器', '船端推理'],
+      ),
+      stack: ['Soft Actor-Critic', 'Stable-Baselines3', 'Gazebo', 'ROS 2', 'C++', 'A*', 'PID'],
+      platforms: ['Jetson Orin Nano', 'Pixhawk'],
+      challenge: t(
+        'Reaching a waypoint is only half the task. Current and inertia can carry the hull beyond it even after throttle is reduced.',
+        '航行到目标航点后，惯性和水流仍会让船体偏离目标。如何持续抵消扰动？',
+      ),
+      outcome: t(
+        'A policy trained in simulation ran on a Jetson Orin Nano and issued twin-thruster commands to the flight controller.',
+        '策略在 Jetson Orin Nano 上推理，经飞控下发左右推进器指令。',
+      ),
+      flow: t(
+        ['GPS + gyroscope', 'Waypoint error', 'SAC policy', 'Thruster commands', 'Vessel response'],
+        ['GPS 与陀螺仪', '航点偏差', 'SAC 策略', '双推进器', '船体响应'],
+      ),
+      contributions: t(
+        [
+          'Randomized current direction and speed within each Gazebo episode. Penalized distance from the waypoint, overshoot and excessive control effort.',
+          'For navigation, implemented A* and DWA in C++. Chose A* after DWA stalled near obstacles. Updated a grid map with LiDAR and pose feedback.',
+          'Tuned ArduPilot heading, yaw-rate and speed loops. Integrated the boat and a partner UAV into a shared ground station.',
+        ],
+        [
+          '在每轮仿真内随机改变水流方向与速度，通过奖励约束位置偏差、超调和控制输出。',
+          '用 C++ 实现 A* 与 DWA。DWA 遇到局部最优后，改用 A*，结合激光雷达和定位反馈更新栅格地图。',
+          '调节 ArduPilot 航向角、航向角速度与航速控制环，开发地面站并接入合作方无人机。',
+        ],
+      ),
+      evidence: t(
+        [
+          'Observed station keeping within roughly 0.5 m of a single waypoint in water trials.',
+          'Navigation and station keeping were separate modes. The video shows a coordination trial.',
+        ],
+        [
+          '实船测试中，单航点定点保持范围约为 0.5 m 以内。',
+          '导航与定点保持分模式运行，视频展示空海协同测试。',
+        ],
+      ),
+      limitations: t(
+        [
+          'The field figure is an observation under test conditions. I did not measure waypoint tracking RMSE across routes.',
+        ],
+        ['实船数据为当时工况下的观察值，未统计多航线跟踪 RMSE。'],
+      ),
+      links: [
+        {
+          label: t('Air–sea coordination demo', '空海协同演示'),
+          href: publicLinks.uavDemo,
+          kind: 'video',
+        },
+      ],
+      gallery: [
+        {
+          src: '/assets/jingtuzhihang-navigation.webp',
+          alt: t('Navigation test', '导航测试'),
+          caption: t('Navigation trial from the team presentation.', '来自团队演示材料的航行测试。'),
+        },
+      ],
+    },
+    {
+      slug: 'quest-teleoperation',
+      title: t('Quest 3 · Wireless teleoperation', 'Quest 3 小车遥操作与单目三维感知'),
+      shortTitle: t('Driving through a headset', '戴上头显，驾驶真实小车'),
+      category: t('Teleoperation', '遥操作'),
+      image: '/assets/quest-monocular-depth.webp',
+      imageAlt: t('Camera image and estimated depth', '摄像头画面与深度估计'),
+      tagline: t(
+        'I wanted to look around from the driver’s seat of a small robot. A head-tracked camera made that possible. I also reconstructed a room from six views.',
+        '我用头部姿态驱动车载云台，实现第一视角驾驶。探索沉浸感的过程中，我还用六个视角重建了室内场景。',
+      ),
+      facts: t(
+        ['Independent project · Quest 3', 'Wireless video', 'Four-wheel drive'],
+        ['独立开发 · Quest 3', '无线图传', '四驱差速'],
+      ),
+      role: t('Independent design and development', '独立设计与开发'),
+      stack: ['WebXR', 'WebSocket', 'C/C++', 'MoGe-2', 'Depth Anything 3'],
+      platforms: ['STM32F103', 'ESP32', 'Quest 3'],
+      challenge: t(
+        'How much scene geometry does the driver need to feel present in a small vehicle?',
+        '想让操作者感觉坐在小车上，驾驶时需要重建多少场景几何？',
+      ),
+      outcome: t(
+        'The final rig streamed one camera feed to two horizontally offset virtual planes and followed the driver’s head with a two-axis gimbal.',
+        '最终用两块水平错开的虚拟平面显示同一路视频，双轴云台跟随头部转动。',
+      ),
+      flow: t(
+        ['Controller + head pose', 'Map commands', 'Drive + gimbal', 'Wireless video', 'Headset'],
+        ['手柄与头姿', '指令映射', '底盘与云台', '无线图传', '头显'],
+      ),
+      contributions: t(
+        [
+          'Mapped joystick input to differential drive, with neutral recovery and a stop on loss of communication.',
+          'Mapped relative head orientation to limited pan and tilt. Used ESP32 for both video and commands.',
+          'Compared monocular reconstruction methods separately from the driving loop.',
+        ],
+        [
+          '手柄控制底盘差速转向，加入中立恢复与失联停止。',
+          '相对头姿映射为有限位的云台水平与俯仰动作，ESP32 同时传输视频和指令。',
+          '独立测试两种单目重建模型，驾驶时无需运行重建。',
+        ],
+      ),
+      evidence: t(
+        [
+          'Median inference time on an RTX 4060 Laptop GPU was 47.36 ms for MoGe-2 and 35.71 ms for DA3 under different settings.',
+          'Six-view DA3 reconstruction retained 237,082 points after filtering. The viewer uses a geometry-only subset.',
+        ],
+        [
+          '不同配置下 MoGe-2 和 DA3 单帧推理耗时中位数分别为 47.36 和 35.71 ms。',
+          'DA3 六视角联合重建过滤后保留 237,082 个点。交互视图使用去除纹理的部分点云。',
+        ],
+      ),
+      limitations: t(
+        [
+          'The room reconstruction has no independent metric calibration. Inference timing excludes video transport and rendering.',
+        ],
+        ['室内几何没有独立米制标定。推理耗时不含传输与渲染。'],
+      ),
+      links: [],
+    },
+    {
+      slug: 'physics-residual-learning',
+      title: t('HL-2A · Electron temperature inversion', 'HL-2A 电子温度剖面残差学习'),
+      shortTitle: 'HL-2A',
+      category: t('Scientific machine learning', '科学机器学习'),
+      image: '/assets/physics-residual-framework.webp',
+      imageFit: 'contain',
+      imageAlt: t('Residual network and ECE baseline', '残差网络与 ECE 基准'),
+      role: t(
+        'First author · Research design, modeling and evaluation',
+        '第一作者 · 研究设计、建模与实验验证',
+      ),
+      tagline: t(
+        'What should a network learn when a physical model already explains part of the signal?',
+        '物理模型已能解释部分信号时，网络应该学习什么？',
+      ),
+      facts: ['FEAI 2026', '13,477 samples', '3.37 eV RMSE'],
+      stack: ['PyTorch', 'Residual learning', 'Uncertainty quantification'],
+      platforms: [],
+      challenge: t(
+        'I studied whether a correction to an existing physical estimate could reproduce integrated data analysis (IDA) profiles from one HL-2A discharge.',
+        '基于 HL-2A 单次真实放电数据，我研究如何修正物理估计以逼近综合数据分析（IDA）给出的电子温度剖面。',
+      ),
+      outcome: t(
+        'The residual model achieved 3.37 eV test RMSE against IDA, versus 26.98 eV for the baseline and 67.38 eV for a direct network.',
+        '相对 IDA 的测试 RMSE 为 3.37 eV，固定基准为 26.98 eV，同容量直接预测网络为 67.38 eV。',
+      ),
+      flow: t(
+        ['16 ECE + 4 TS channels', 'Fixed ECE estimate', 'Learned correction', '16 temperature points'],
+        ['16 路 ECE 与 4 路 TS', '固定 ECE 基准', '残差修正', '16 点温度剖面'],
+      ),
+      contributions: t(
+        [
+          'Designed a channel-wise baseline and trained a network with a zero-initialized output layer to predict the residual.',
+          'Compared direct, linear and nonlinear corrections on a chronological split with a 200-sample buffer.',
+          'Tested changes in amplitude, profile shape and noise, and evaluated prediction intervals.',
+        ],
+        [
+          '设计逐通道基准和输出层零初始化的残差网络。',
+          '按时间划分数据并设置 200 个样本的缓冲段，比较直接预测、线性与非线性修正。',
+          '评估幅值、形状变化和观测噪声下的结果，分析预测区间覆盖率。',
+        ],
+      ),
+      evidence: t(
+        [
+          '3,844 measurements in the held-out test segment.',
+          'FEAI 2026 · Outstanding Paper Award (Third Prize).',
+        ],
+        ['留出测试段共 3,844 个样本。', 'FEAI 2026 优秀论文奖（三等奖）。'],
+      ),
+      limitations: t(
+        [
+          'Agreement with IDA does not establish absolute temperature accuracy. The fixed baseline performed best under the tested synthetic shape shifts.',
+        ],
+        ['与 IDA 一致程度不能证明绝对测温精度。在所测合成剖面形状变化下，固定基准表现最好。'],
+      ),
+      links: [
+        {
+          label: t('Award certificate', '获奖证书'),
+          href: '/assets/feai-2026-award-certificate.jpg',
+          kind: 'paper',
+        },
+      ],
+    },
+  ].map((item) => ({ ...item, summary: item.tagline }))
 }
+
+export const octoberSystems = featured(false)
+export const octoberSystemTranslationsEn = Object.fromEntries(featured(true).map((s) => [s.slug, s]))

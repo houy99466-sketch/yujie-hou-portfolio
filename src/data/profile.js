@@ -7,7 +7,7 @@ export const education = [
   {
     institution: '中山大学',
     program: '中法核工程与技术学院，核工程与核技术专业本科',
-    detail: '2024 至今 · 大三 · GPA 3.3 · 专业排名 24/62 · 已通过英语四级、六级',
+    detail: '2024 至今 · 大三 · GPA 3.3 · 已通过英语四级、六级',
   },
   {
     institution: '创业管理辅修',
@@ -17,8 +17,9 @@ export const education = [
 ]
 
 export const honors = [
-  { title: '国创赛省赛银奖及以上（赛事进行中）', role: '鲸途智航项目技术负责人' },
-  { title: '小米黑客松高校赛区 10 强', role: 'EmoTender 项目统筹 / 技术架构设计' },
+  {title:'云尺 · 深科创秋季极客营松灵机器人赛道冠军',role:'机械臂控制与路演汇报'},
+  { title: '国创赛 · 已确认至少获省赛银奖', role: '鲸途智航项目技术负责人' },
+  { title: '小米黑客马拉松高校赛区优胜奖', role: 'EmoTender 项目统筹 / 技术架构设计' },
   { title: '华数杯数学建模比赛国家三等奖' },
   {
     title: 'FEAI 2026 优秀论文奖（三等奖）',
@@ -30,7 +31,7 @@ export const honors = [
     ],
   },
   {
-    title: '2026 年第六届全国大学生高电压与等离子体科技创新竞赛二等奖',
+    title: '2026 年第六届全国大学生高电压与等离子体科技创新竞赛华南赛区二等奖',
     role: '团队负责人',
   },
   { title: 'MCM/ICM 美国大学生数学建模竞赛 Meritorious Winner' },
@@ -43,14 +44,14 @@ export const profileSummary = {
   eyebrow: '经历与成果',
   title: '仍在学习，也持续把想法做成可验证的系统。',
   description:
-    '我在中山大学学习核工程与核技术，研究聚变等离子体诊断，也参与无人船、桌面机器人和 VR 遥操作系统的开发。',
+    '我在中山大学学习核工程与核技术。精密温控让我开始关注反馈控制，随后我在无人船和双臂平台上研究真实运动。我的研究兴趣是机器人如何根据观测修正动作。',
 }
 
 export const educationEn = [
   {
     institution: 'Sun Yat-sen University',
     program: 'Sino-French Institute of Nuclear Engineering and Technology, B.Eng. in Nuclear Engineering and Technology',
-    detail: '2024 - Present · Third year · GPA 3.3 · Major rank 24/62 · CET-4 and CET-6 passed',
+    detail: '2024 - Present · Third year · GPA 3.3 · CET-4 and CET-6 passed',
   },
   {
     institution: 'Minor in Entrepreneurship Management',
@@ -60,8 +61,9 @@ export const educationEn = [
 ]
 
 export const honorsEn = [
-  { title: 'Provincial Silver or above secured in the innovation competition (ongoing)', role: 'Jingtu Zhihang project technical lead' },
-  { title: 'Xiaomi Hackathon University Division — Top 10', role: 'EmoTender project lead / technical architecture' },
+  {title:'YunChi · AgileX Track Champion, Geek Camp 2026',role:'Motion control and presentation'},
+  { title: 'China International College Students’ Innovation Competition · Provincial Silver or higher', role: 'Jingtu Zhihang project technical lead' },
+  { title: 'Xiaomi Hackathon University Division — Merit Award', role: 'EmoTender project lead / technical architecture' },
   { title: 'Third Prize, Huashu Cup National Mathematical Modeling Competition' },
   {
     title: 'FEAI 2026 Outstanding Paper Award (Third Prize)',
@@ -73,7 +75,7 @@ export const honorsEn = [
     ],
   },
   {
-    title: 'Second Prize, 6th National College Student High Voltage and Plasma Science & Technology Innovation Competition, 2026',
+    title: 'Second Prize (South China), 6th National College Student High Voltage and Plasma Science & Technology Innovation Competition, 2026',
     role: 'Team lead',
   },
   { title: 'MCM/ICM Meritorious Winner' },
@@ -85,7 +87,7 @@ export const honorsEn = [
 export const profileSummaryEn = {
   eyebrow: 'Experience & Achievements',
   title: 'Still learning, while continuing to turn ideas into testable systems.',
-  description: 'I study nuclear engineering at Sun Yat-sen University. My work includes fusion plasma diagnostics, autonomous vessels, desktop robots and VR teleoperation.',
+  description: 'I study nuclear engineering at Sun Yat-sen University. I started with temperature control and took my interest in feedback to boats and robotic arms. I want to study how robots correct learned movements as conditions change.',
 }
 
 export const publicExperience = {

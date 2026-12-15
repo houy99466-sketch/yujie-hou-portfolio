@@ -1,3 +1,4 @@
+import { Cloud } from '../components/Motion.jsx'
 import { Navigate, useParams } from 'react-router-dom'
 
 import { DetailLayout, DetailSection } from '../components/DetailLayout.jsx'
@@ -53,10 +54,23 @@ export function SystemDetailPage() {
           <>
             <h3 className="project-technology-label">{copy.systemDetail.platforms}</h3>
             <div className="stack-line" aria-label={copy.systemDetail.platforms}>
-              {system.platforms.map((item) => <span key={item}>{item}</span>)}
+              {system.platforms.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
             </div>
           </>
         ) : null}
+        {slug === 'quest-teleoperation' && <Cloud en={language === 'en'} />}
+        {['yunchi', 'jingtuzhihang'].includes(slug) && (
+          <video
+            className="casevideo"
+            controls
+            playsInline
+            preload="none"
+            poster={system.image}
+            src={slug === 'yunchi' ? '/assets/yunchi.mp4' : '/assets/lake.mp4'}
+          />
+        )}
         <ProjectGallery images={system.gallery} />
       </DetailSection>
 
@@ -98,4 +112,3 @@ export function SystemDetailPage() {
     </DetailLayout>
   )
 }
-

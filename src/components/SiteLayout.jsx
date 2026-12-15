@@ -26,7 +26,12 @@ export function SiteLayout() {
       <header className="site-header">
         <Link className="brand" to="/" aria-label={copy.shell.homeLabel} onClick={closeMenu}>
           <svg className="monogram" viewBox="0 0 42 36" aria-hidden="true">
-            <path d="M3 5l8 13L21 5M11 18v13M24 14v17M24 20h13M37 5v26" fill="none" stroke="currentColor" strokeWidth="4.5"/>
+            <path
+              d="M3 5l8 13L21 5M11 18v13M24 14v17M24 20h13M37 5v26"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="4.5"
+            />
           </svg>
           <span className="brand-copy">
             <strong>{siteMeta.name}</strong>
@@ -49,17 +54,28 @@ export function SiteLayout() {
           id="primary-navigation"
           aria-label={copy.shell.navigation}
         >
-          {navItems.map((item) => (
-            <NavLink
-              to={item.href}
-              end={item.end}
-              key={item.href}
-              onClick={closeMenu}
-              className={({ isActive }) => (isActive ? 'is-active' : undefined)}
-            >
-              {item.label}
-            </NavLink>
-          ))}
+          {navItems.map((item) =>
+            item.href.includes('#') ? (
+              <Link
+                key={item.href}
+                to={item.href}
+                className={item.href === location.pathname + location.hash ? 'is-active' : undefined}
+                onClick={closeMenu}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <NavLink
+                to={item.href}
+                end={item.end}
+                key={item.href}
+                onClick={closeMenu}
+                className={({ isActive }) => (isActive && !location.hash ? 'is-active' : undefined)}
+              >
+                {item.label}
+              </NavLink>
+            ),
+          )}
           <div className="language-switch" role="group" aria-label={copy.shell.language}>
             <button
               type="button"
@@ -82,12 +98,12 @@ export function SiteLayout() {
 
         <a
           className="header-download"
-          href={publicLinks.portfolio}
+          href={publicLinks.cv}
           download
-          aria-label={copy.shell.downloadPortfolio}
+          aria-label={language === 'en' ? 'Download English CV' : '下载英文简历'}
         >
           <Download aria-hidden="true" size={17} />
-          <span>{copy.shell.portfolio}</span>
+          <span>CV</span>
         </a>
       </header>
 
@@ -102,6 +118,8 @@ export function SiteLayout() {
             <span>{copy.shell.footerDescription}</span>
           </div>
           <div className="footer-links">
+            <Link to="/skills">{copy.routeTitles.skills}</Link>
+            <Link to="/ai-workflows">{copy.routeTitles.workflows}</Link>
             <Link to="/contact">{copy.shell.email}</Link>
             <a href={publicLinks.github} target="_blank" rel="noreferrer">
               GitHub

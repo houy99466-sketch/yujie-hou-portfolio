@@ -1,7 +1,7 @@
 export const siteMeta = {
   name: '侯宇杰',
   mark: '侯',
-  title: '侯宇杰 | 机器人、控制与 AI 系统',
+  title: '侯宇杰 | 机器人学习与运动控制',
   description: '中山大学本科生，关注机器人、控制、数字孪生与 AI 原生工具。',
   location: '中国广州',
   school: '中山大学',
@@ -11,7 +11,7 @@ export const siteMeta = {
 export const siteMetaEn = {
   name: 'Yujie Hou',
   mark: 'H',
-  title: 'Yujie Hou | Robotics, Control & AI Systems',
+  title: 'Yujie Hou | Robot Learning & Control',
   description: 'Undergraduate at Sun Yat-sen University focused on robotics, control, digital twins, and AI-native tools.',
   location: 'Guangzhou, China',
   school: 'Sun Yat-sen University',
@@ -19,27 +19,18 @@ export const siteMetaEn = {
 }
 
 export const navItems = [
-  { label: '首页', href: '/', end: true },
-  { label: '工程系统', href: '/systems' },
-  { label: 'AI 工具流', href: '/ai-workflows' },
-  { label: '技术能力', href: '/skills' },
-  { label: '经历与成果', href: '/profile' },
-  { label: '欢迎联系', href: '/contact' },
+  { label:'首页', href:'/', end:true },
+  { label:'研究方向', href:'/#research' },
+  { label:'项目', href:'/systems' },
+  { label:'论文', href:'/#publications' },
+  { label:'关于我', href:'/profile' },
 ]
-
-export const navItemsEn = [
-  { label: 'Home', href: '/', end: true },
-  { label: 'Engineering Systems', href: '/systems' },
-  { label: 'AI Workflows', href: '/ai-workflows' },
-  { label: 'Technical Skills', href: '/skills' },
-  { label: 'Experience', href: '/profile' },
-  { label: 'Contact', href: '/contact' },
-]
+export const navItemsEn = navItems.map((item,i)=>({...item,label:['Home','Research','Projects','Publications','About'][i]}))
 
 export const contactInfo = {
   name: '侯宇杰',
   institution: '中山大学中法核工程与技术学院 & 管理学院',
-  degree: '核工程与核技术 & 创业管理双学位',
+  degree: '核工程与核技术本科 · 创业管理辅修',
   focus: '机器人、控制、数字孪生与 AI 系统',
   wechat: 'Hyj032979',
   email: '2110474083@qq.com',
@@ -48,13 +39,14 @@ export const contactInfo = {
 export const contactInfoEn = {
   name: 'Yujie Hou',
   institution: 'Sun Yat-sen University Sino-French Institute of Nuclear Engineering and Technology & School of Business',
-  degree: 'Dual Degrees in Nuclear Engineering and Technology & Entrepreneurship Management',
+  degree: 'Nuclear Engineering and Technology · Minor in Entrepreneurship Management',
   focus: 'Robotics, control, digital twins, and AI systems',
   wechat: 'Hyj032979',
   email: '2110474083@qq.com',
 }
 
 export const publicLinks = {
+  cv: '/downloads/Yujie_Hou_CV_EN.pdf',
   github: 'https://github.com/houy99466-sketch',
   portfolio: '/downloads/Yujie_Hou_Selected_Projects_Portfolio_ZH.pdf',
   uavDemo: 'https://www.bilibili.com/video/BV1NZJn6XEBW/',

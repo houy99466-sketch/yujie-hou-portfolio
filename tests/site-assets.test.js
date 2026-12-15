@@ -8,10 +8,10 @@ describe('site shell assets', () => {
     expect(existsSync('public/favicon.svg')).toBe(true)
   })
 
-  test('declares Chinese as the document language', () => {
+  test('declares English as the document language', () => {
     const html = readFileSync('index.html', 'utf8')
 
-    expect(html).toContain('<html lang="zh-CN">')
+    expect(html).toContain('<html lang="en">')
   })
 
   test('stores the EmoTender cover locally and references it from the system data', () => {

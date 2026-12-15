@@ -44,7 +44,7 @@ export const skillGroups = [
         "items": [
           "A* 路径规划",
           "DWA 避障",
-          "SAC 强化学习应用"
+          "逆运动学", "轨迹插值", "双臂时序协调", "SAC 强化学习应用"
         ]
       },
       {
@@ -59,7 +59,7 @@ export const skillGroups = [
     ],
     "evidence": [
       {
-        "label": "无人机—无人船协同系统",
+        "label": "云尺", "href": "/systems/yunchi" }, { "label": "无人机—无人船协同系统",
         "href": "/systems/uav-usv"
       },
       {
@@ -232,7 +232,7 @@ export const skillGroupsEn = [
         "items": [
           "A* path planning",
           "DWA obstacle avoidance",
-          "SAC reinforcement learning applications"
+          "Inverse kinematics", "Trajectory interpolation", "Dual-arm coordination", "SAC reinforcement learning applications"
         ]
       },
       {
@@ -247,7 +247,7 @@ export const skillGroupsEn = [
     ],
     "evidence": [
       {
-        "label": "UAV-USV Cooperative System",
+        "label": "YunChi", "href": "/systems/yunchi" }, { "label": "UAV-USV Cooperative System",
         "href": "/systems/uav-usv"
       },
       {

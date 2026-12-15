@@ -8,44 +8,52 @@ afterEach(() => {
   window.history.replaceState({}, '', '/')
 })
 
-function renderAt(path) {
+function renderAt(path, defaultEnglish = false) {
+  if (!defaultEnglish && !localStorage.getItem('portfolio-language'))
+    localStorage.setItem('portfolio-language', 'zh')
   window.history.pushState({}, '', path)
   return render(<App />)
 }
 
 describe('multi-page portfolio', () => {
-  test('switches the homepage to English and persists the language choice', async () => {
-    const { unmount } = renderAt('/')
-
-    expect(screen.getByRole('heading', { level: 1, name: '侯宇杰' })).toBeInTheDocument()
-    expect(window.localStorage.getItem('portfolio-language')).toBeNull()
-
-    fireEvent.click(screen.getByRole('button', { name: 'English' }))
-
-    expect(screen.getByRole('heading', { level: 1, name: 'Yujie Hou' })).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toHaveTextContent('Home')
-    expect(screen.getByText('8 projects · 3 tools')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Explore engineering systems' })).toHaveAttribute(
-      'href',
-      '/systems',
+  test('defaults to English, switches languages and persists the selection', () => {
+    const { unmount } = renderAt('/', true)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'From Motion Control to Embodied Intelligence.',
     )
     expect(document.documentElement.lang).toBe('en')
-    expect(window.localStorage.getItem('portfolio-language')).toBe('en')
-
+    expect(screen.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
+      'href',
+      '/downloads/Yujie_Hou_CV_EN.pdf',
+    )
+    expect(screen.getAllByRole('article')).toHaveLength(3)
+    fireEvent.click(screen.getByRole('button', { name: '中文' }))
+    expect(document.documentElement.lang).toBe('zh-CN')
+    expect(localStorage.getItem('portfolio-language')).toBe('zh')
     unmount()
-    renderAt('/')
-
-    expect(screen.getByRole('heading', { level: 1, name: 'Yujie Hou' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
+    renderAt('/', true)
+    expect(screen.getByRole('button', { name: '中文' })).toHaveAttribute('aria-pressed', 'true')
   })
 
   test.each([
-    ['/systems/emotender', 'EmoTender: Emotion-Aware Bartending Robot', 'Project lead and technical architecture design'],
-    ['/systems/ifocus', 'iFocus: Physical AI System for Attention State Management', 'PC-side technical architecture and attention detection pipeline development'],
+    [
+      '/systems/emotender',
+      'EmoTender: Emotion-Aware Bartending Robot',
+      'Project lead and technical architecture design',
+    ],
+    [
+      '/systems/ifocus',
+      'iFocus: Physical AI System for Attention State Management',
+      'PC-side technical architecture and attention detection pipeline development',
+    ],
     ['/ai-workflows/smart-schedule', 'Feishu Smart Calendar', 'Natural-language schedule input'],
     ['/skills', 'Technical Skills', 'Embedded Development'],
     ['/profile', 'Experience & Achievements', 'Team lead'],
-    ['/contact', 'Get in Touch', 'Sun Yat-sen University Sino-French Institute of Nuclear Engineering and Technology & School of Business'],
+    [
+      '/contact',
+      'Get in Touch',
+      'Sun Yat-sen University Sino-French Institute of Nuclear Engineering and Technology & School of Business',
+    ],
   ])('restores English content on %s', async (path, heading, proof) => {
     window.localStorage.setItem('portfolio-language', 'en')
 
@@ -54,7 +62,10 @@ describe('multi-page portfolio', () => {
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument()
     if (path === '/skills') {
       expect(screen.getByRole('heading', { name: proof })).toBeInTheDocument()
-      expect(screen.getByRole('link', { name: /Embedded Development/ })).toHaveAttribute('href', '#embedded-development')
+      expect(screen.getByRole('link', { name: /Embedded Development/ })).toHaveAttribute(
+        'href',
+        '#embedded-development',
+      )
     } else {
       expect(screen.getByText(new RegExp(proof))).toBeInTheDocument()
     }
@@ -71,29 +82,32 @@ describe('multi-page portfolio', () => {
     )
   })
 
-  test('renders a compact homepage with the six-page navigation and contact entry points', () => {
+  test('links research, projects, publication and profile from the home page', () => {
     renderAt('/')
-
-    expect(screen.getByRole('heading', { level: 1, name: '侯宇杰' })).toBeInTheDocument()
-    const navigation = screen.getByRole('navigation', { name: '主导航' })
-    expect(within(navigation).getByRole('link', { name: '首页' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    )
-    expect(within(navigation).getByRole('link', { name: '工程系统' })).toBeInTheDocument()
-    expect(within(navigation).getByRole('link', { name: 'AI 工具流' })).toBeInTheDocument()
-    expect(within(navigation).getByRole('link', { name: '技术能力' })).toBeInTheDocument()
-    expect(within(navigation).getByRole('link', { name: '经历与成果' })).toBeInTheDocument()
-    expect(within(navigation).getByRole('link', { name: '欢迎联系' })).toHaveAttribute(
-      'href',
-      '/contact',
-    )
-    expect(screen.getByRole('link', { name: '欢迎交流' })).toHaveAttribute('href', '/contact')
-    expect(screen.getByRole('link', { name: '发送邮件' })).toHaveAttribute('href', '/contact')
-    expect(screen.getByRole('link', { name: '邮件' })).toHaveAttribute('href', '/contact')
+    const nav = within(screen.getByRole('navigation', { name: '主导航' }))
+    for (const [name, url] of [
+      ['研究方向', '/#research'],
+      ['论文', '/#publications'],
+      ['项目', '/systems'],
+      ['关于我', '/profile'],
+    ]) {
+      expect(nav.getByRole('link', { name })).toHaveAttribute('href', url)
+    }
     expect(screen.getByRole('link', { name: '跳到正文' })).toBeInTheDocument()
-    expect(document.querySelector('a[href^="mailto:"]')).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /2110474083/ })).toHaveAttribute(
+      'href',
+      'mailto:2110474083@qq.com',
+    )
     expect(document.body).not.toHaveTextContent('18318032979')
+  })
+
+  test('keeps field observations and the publication metric distinct', () => {
+    const { unmount } = renderAt('/systems/yunchi', true)
+    expect(screen.getByText(/0.376°/)).toBeInTheDocument()
+    expect(screen.getByText(/20 images/)).toBeInTheDocument()
+    unmount()
+    renderAt('/systems/physics-residual-learning', true)
+    expect(screen.getByText(/3.37 eV test RMSE against IDA/)).toBeInTheDocument()
   })
 
   test('shows exact public contact details and copies the WeChat ID', async () => {
@@ -109,7 +123,7 @@ describe('multi-page portfolio', () => {
     expect(screen.getByRole('heading', { level: 1, name: '欢迎联系' })).toBeInTheDocument()
     await waitFor(() => expect(document.title).toBe('欢迎联系 | 侯宇杰'))
     expect(main.getByText('中山大学中法核工程与技术学院 & 管理学院')).toBeInTheDocument()
-    expect(main.getByText('核工程与核技术 & 创业管理双学位')).toBeInTheDocument()
+    expect(main.getByText('核工程与核技术本科 · 创业管理辅修')).toBeInTheDocument()
     expect(main.getByText('机器人、控制、数字孪生与 AI 系统')).toBeInTheDocument()
     expect(main.getByText('Hyj032979')).toBeInTheDocument()
     expect(main.getByText('2110474083@qq.com')).toBeInTheDocument()
@@ -121,11 +135,11 @@ describe('multi-page portfolio', () => {
     expect(await screen.findByText('微信已复制')).toBeInTheDocument()
   })
 
-  test('lists all eight engineering systems on the systems page', () => {
+  test('lists all nine engineering systems on the systems page', () => {
     renderAt('/systems')
 
     expect(screen.getByRole('heading', { level: 1, name: '工程系统' })).toBeInTheDocument()
-    expect(screen.getByText('8 个项目 · 真实硬件 / 深度学习 / 系统集成')).toBeInTheDocument()
+    expect(screen.getByText('9 个项目 · 真实硬件 / 深度学习 / 系统集成')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /无人机-无人船协同自主系统/ })).toHaveAttribute(
       'href',
       '/systems/uav-usv',
@@ -138,9 +152,7 @@ describe('multi-page portfolio', () => {
       'href',
       '/systems/vr-digital-twin',
     )
-    expect(
-      screen.getByRole('link', { name: /EmoTender 情绪调酒机器人/ }),
-    ).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /EmoTender 情绪调酒机器人/ })).toHaveAttribute(
       'href',
       '/systems/emotender',
     )
@@ -149,7 +161,7 @@ describe('multi-page portfolio', () => {
     ).toHaveAttribute('href', '/systems/ifocus')
     expect(
       screen.getByRole('navigation', { name: '主导航' }).querySelector('[aria-current="page"]'),
-    ).toHaveTextContent('工程系统')
+    ).toHaveTextContent('项目')
   })
 
   test('presents EmoTender as a full project with verified role, boundary, and links', () => {
@@ -202,9 +214,9 @@ describe('multi-page portfolio', () => {
       'href',
       'https://mp.weixin.qq.com/s/eDVuXLq-3auV4C-GI5fKLg',
     )
-    expect(
-      publicLinks.compareDocumentPosition(boundary) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(publicLinks.compareDocumentPosition(boundary) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
   })
 
   test('places workflow repository and article links before project value', () => {
@@ -212,9 +224,10 @@ describe('multi-page portfolio', () => {
 
     const publicLinks = screen.getByRole('region', { name: '公开链接' })
     const value = screen.getByRole('heading', { level: 2, name: '项目价值' })
-    expect(
-      screen.getByRole('link', { name: '打开飞书智能日历表 GitHub 仓库' }),
-    ).toHaveAttribute('href', 'https://github.com/houy99466-sketch/smart-schedule')
+    expect(screen.getByRole('link', { name: '打开飞书智能日历表 GitHub 仓库' })).toHaveAttribute(
+      'href',
+      'https://github.com/houy99466-sketch/smart-schedule',
+    )
     expect(screen.getByRole('link', { name: '阅读智能日程文章' })).toHaveAttribute(
       'href',
       'https://mp.weixin.qq.com/s/Bp7Eo87HWZw29NhT_oQwyQ',
@@ -259,7 +272,13 @@ describe('multi-page portfolio', () => {
     renderAt('/skills')
 
     expect(screen.getByRole('heading', { level: 1, name: '技术能力' })).toBeInTheDocument()
-    for (const name of ['嵌入式开发', '规划与运动控制', '机器人系统集成', '视觉感知与深度学习', '交互与应用开发']) {
+    for (const name of [
+      '嵌入式开发',
+      '规划与运动控制',
+      '机器人系统集成',
+      '视觉感知与深度学习',
+      '交互与应用开发',
+    ]) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
     }
     expect(screen.getByRole('heading', { level: 3, name: '开发语言' })).toBeInTheDocument()
@@ -278,7 +297,10 @@ describe('multi-page portfolio', () => {
     fireEvent.click(screen.getByRole('link', { name: '论文信息与获奖证书' }))
     expect(screen.getByText('FEAI-20')).toBeInTheDocument()
     expect(screen.getByText('2026.11.04 录用')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: '查看研究方法' })).toHaveAttribute('href', '/systems/physics-residual-learning')
+    expect(screen.getByRole('link', { name: '查看研究方法' })).toHaveAttribute(
+      'href',
+      '/systems/physics-residual-learning',
+    )
   })
 
   test('filters projects and restores the archive', () => {
@@ -286,7 +308,7 @@ describe('multi-page portfolio', () => {
     fireEvent.click(screen.getByRole('button', { name: '机器人交互' }))
     expect(screen.getAllByRole('article')).toHaveLength(3)
     fireEvent.click(screen.getByRole('button', { name: '全部' }))
-    expect(screen.getAllByRole('article')).toHaveLength(8)
+    expect(screen.getAllByRole('article')).toHaveLength(9)
   })
 
   test('shows the bilingual FEAI award and links to its evidence', () => {
@@ -313,7 +335,7 @@ describe('multi-page portfolio', () => {
     expect(screen.getByText('创业管理辅修')).toBeInTheDocument()
     expect(screen.getByText(/Meritorious Winner/)).toBeInTheDocument()
     expect(
-      screen.getByText('2026 年第六届全国大学生高电压与等离子体科技创新竞赛二等奖'),
+      screen.getByText('2026 年第六届全国大学生高电压与等离子体科技创新竞赛华南赛区二等奖'),
     ).toBeInTheDocument()
     expect(screen.getByText('团队负责人')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: '发送邮件' })).toHaveAttribute('href', '/contact')

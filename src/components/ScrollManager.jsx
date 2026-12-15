@@ -30,16 +30,26 @@ function getPageTitle(pathname, language, copy) {
 }
 
 export function ScrollManager() {
-  const { pathname } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const { language, copy } = useLanguage()
 
   useEffect(() => {
     document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN'
     document.title = getPageTitle(pathname, language, copy)
+  }, [copy, language, pathname])
+
+  useEffect(() => {
+    if (hash) {
+      const dest = document.getElementById(hash.slice(1))
+      if (dest?.scrollIntoView) {
+        dest.scrollIntoView()
+        return
+      }
+    }
+    document.documentElement.scrollTo?.({ top: 0, behavior: 'instant' })
     document.documentElement.scrollTop = 0
     document.body.scrollTop = 0
-  }, [copy, language, pathname])
+  }, [hash, key])
 
   return null
 }
-

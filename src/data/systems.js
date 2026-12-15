@@ -9,7 +9,7 @@ export const systems = [
     title: '无人机-无人船协同自主系统',
     shortTitle: 'UAV-USV 协同系统',
     category: '自主机器人 / 真实硬件',
-    tagline: '把无人船子系统接入真实 UAV-USV 协同链路。',
+    tagline: '鲸途智航的空海协同阶段。我负责无人船和地面站，接入合作方的无人机。',
     summary:
       '完成无人船平台的搭建、组装、调试与参数整定，并打通车辆通信、基于 QGC 的地面站控制和 ROS2 自主模块链路。',
     outcome: '真实无人船可完成运动与控制、模式切换、跟随和环绕行为。',
@@ -28,11 +28,11 @@ export const systems = [
       '搭建无人船子系统，完成硬件组装、接线、调试与参数整定。',
       '编写无人船侧代码，集成 ROS2、MAVLink、MAVROS 与 ArduPilot 相关工作流。',
       '打通基于 QGC 二次开发地面站与无人船的通信和控制链路。',
-      '使用 YOLOv8 进行视觉目标检测，集成 A* 路径规划与基于激光雷达点云的 DWA 避障；项目实际应用 SAC 强化学习算法。',
+      '使用 YOLOv8 进行视觉目标检测，对比 DWA 与 A* 后选用 A* 避障，另用 SAC 实现定点保持。',
     ],
     evidence: [
       '公开演示记录了真实无人船运动与控制、模式切换、跟随和环绕行为。',
-      '完整配置包含 Jetson Orin Nano、激光雷达、YOLOv8 感知与 DWA 避障。',
+      '完整配置包含 Jetson Orin Nano、激光雷达、YOLOv8 感知与 A* 避障。',
       '系统技术说明与架构图可进一步验证通信、控制和推进链路。',
     ],
     limitations: [
@@ -50,7 +50,7 @@ export const systems = [
     tagline: '从传感器测量到控制算法和上位机的完整温控原型。',
     summary:
       '开发基于 STM32H743 的可工作原型，下位机使用 C/C++ 固件，上位机使用 Python 界面。',
-    outcome: 'PT100 代表性测试覆盖 100-300 摄氏度设定范围。',
+    outcome: '空气中加热石英棉，100–300 °C 设定范围内超调不超过 2 °C，稳态波动不超过 0.2 °C。',
     role: '项目负责人、嵌入式控制开发；全部下位机固件由我编写。',
     image: '/assets/thermal-control-ui.webp',
     imageAlt: '150 摄氏度设定下的 Python 温度控制界面',
@@ -83,18 +83,18 @@ export const systems = [
     summary:
       '使用 Unity 构建聚变托卡马克数字孪生，将动态诊断数据与相关计算脚本接入 XR 场景并部署到 Meta Quest 3。',
     outcome: '完成可在 Quest 3 真机运行的 VR 数字孪生演示。',
-    role: '项目负责人、XR 交互开发；参与 PINN 相关实现。',
+    role: '项目负责人、XR 交互开发；负责实时交互计算。',
     image: '/assets/vr-digital-twin.webp',
     imageAlt: '运行在 VR 环境中的聚变托卡马克数字孪生',
     facts: ['Quest 3 真机', '动态诊断数据', '公开演示'],
-    stack: ['Unity', 'XR Interaction Toolkit', 'PINN'],
+    stack: ['Unity', 'XR Interaction Toolkit', 'Quest 3'],
     platforms: ['Meta Quest 3'],
     challenge:
       '科学数据、计算脚本和三维模型需要在一个可交互的 XR 场景中保持清晰的数据对应关系和真机运行能力。',
     flow: ['诊断数据', '数据 / 计算脚本', 'Unity 场景', 'XR 交互', 'Quest 3 真机'],
     contributions: [
       '组织动态诊断数据表和对应的数据、计算脚本，并接入 Unity 场景。',
-      '实现 XR 交互与 PINN 相关计算。',
+      '基于已有三维模型实现参数实时计算、动态可视化与实验数据回放。',
       '完成 Meta Quest 3 真机部署和公开演示。',
     ],
     evidence: [
@@ -114,11 +114,11 @@ export const systems = [
     tagline: '从自然对话到饮品推荐，再到机器人实体交付——把情绪理解做成完整的软硬交互闭环。',
     summary:
       '分别在 48 小时硬件黑客松和小米高校黑客松中搭建了机器人实体交付和情绪感知软件交互两个版本，覆盖语音对话、NRC 情绪分析、饮品匹配、规格调整、长期记忆和机械臂抓取递送。',
-    outcome: '硬件版完成机器人接待、跟随、抓取与递送；软件版进入小米黑客松高校赛区前 10 强。',
+    outcome: '硬件版完成机器人接待、跟随、抓取与递送；软件版获小米黑客马拉松高校赛区优胜奖。',
     role: '项目统筹与技术架构设计；负责全部后端服务、情绪分析机制、推荐匹配逻辑和机器人侧通信与执行。',
     image: '/assets/emotender-cover.webp',
     imageAlt: 'EmoTender 情绪调酒机器人项目展示',
-    facts: ['两场黑客松', '小米前10强', 'Agent + Robot', '公开仓库'],
+    facts: ['两场黑客松', '小米高校赛区优胜奖', 'Agent + Robot', '公开仓库'],
     stack: ['FastAPI', 'MiMo LLM/ASR/TTS', 'WebSocket', 'Python', 'NRC 情绪模型', 'OpenCV', 'Android'],
     challenge:
       '用户表达的是自然情绪和经历，系统需要从开放式表达中提取可校验的情绪结果，再分别映射为机器人确定动作和饮品推荐方案，而不是直接执行自然语言。',
@@ -129,11 +129,11 @@ export const systems = [
       '设计 NRC 八类情绪分析协议，约束模型输出为可校验的结构化结果，将情绪分数映射为目标风味向量。',
       '实现饮品匹配与规格调整：余弦相似度排序→LLM 推荐→用户调整→六维风味图同步更新。',
       '设计长期记忆与历史会话机制，将当前情绪证据与长期偏好分离，避免记忆污染实时判断。',
-      '负责机器人侧实时通信、视觉跟随、表情状态、抓取与递送流程。',
+      '结合 MediaPipe 和 YOLO 跟随用户，视觉定位饮品后调用银河通用 G1 的 SDK 执行抓取，并根据用户位置调整递送。',
     ],
     evidence: [
       '硬件版完成接待、跟随、情绪对话、饮品共创、抓取和递送的全闭环现场 Demo。',
-      '软件版进入小米黑客松高校赛区前 10 强，完成完整可交互的情绪感知 Demo。',
+      '软件版获小米黑客马拉松高校赛区优胜奖，完成完整可交互的情绪感知 Demo。',
       '公开仓库包含 Agent 后端、Android APK、前端与测试。',
     ],
     limitations: [
@@ -198,7 +198,7 @@ const systemTranslationsEn = {
     title: 'UAV-USV Cooperative Autonomous System',
     shortTitle: 'UAV-USV Cooperative System',
     category: 'Autonomous Robotics / Real Hardware',
-    tagline: 'Integrating an unmanned surface vehicle into a physical UAV-USV cooperative system.',
+    tagline: 'For the air–sea phase of Jingtu, I integrated the boat and ground station with a partner’s UAV.',
     summary: 'Built, assembled, debugged, and tuned the unmanned surface vehicle platform, connecting vehicle communication, QGC-based ground control, and ROS2 autonomous modules.',
     outcome: 'The physical USV performs motion control, mode switching, following, and circling behaviors.',
     role: 'Core developer for the USV and system integration; UAV-side implementation was outside my scope.',
@@ -211,11 +211,11 @@ const systemTranslationsEn = {
       'Built the USV subsystem and completed hardware assembly, wiring, debugging, and parameter tuning.',
       'Developed USV-side code and integrated ROS2, MAVLink, MAVROS, and ArduPilot workflows.',
       'Connected the QGC-derived ground station to the USV communication and control chain.',
-      'Used YOLOv8 for visual detection, integrated A* planning and LiDAR-based DWA avoidance, and applied SAC reinforcement learning in the project.',
+      'Used YOLOv8 for visual detection, selected A* over DWA for obstacle avoidance and trained a separate SAC policy for station keeping.',
     ],
     evidence: [
       'The public demo records physical USV motion control, mode switching, following, and circling behaviors.',
-      'The complete configuration includes Jetson Orin Nano, LiDAR, YOLOv8 perception, and DWA obstacle avoidance.',
+      'The complete configuration includes Jetson Orin Nano, LiDAR, YOLOv8 perception, and A* obstacle avoidance.',
       'Technical documentation and the architecture diagram further verify the communication, control, and propulsion chain.',
     ],
     limitations: [
@@ -232,7 +232,7 @@ const systemTranslationsEn = {
     category: 'Embedded Control / Measurement System',
     tagline: 'A complete thermal-control prototype from sensor measurement to control algorithms and host software.',
     summary: 'Developed a working STM32H743-based prototype with C/C++ firmware and a Python host interface.',
-    outcome: 'Representative PT100 tests covered setpoints from 100 to 300 degrees Celsius.',
+    outcome: 'In air tests on quartz wool, overshoot stayed within 2 °C and steady fluctuation within 0.2 °C at setpoints from 100 to 300 °C.',
     role: 'Project lead and embedded-control developer; I wrote all lower-level firmware.',
     imageAlt: 'Python temperature-control interface at a 150-degree Celsius setpoint',
     facts: ['Undergraduate innovation project completed', 'Complete firmware', 'Representative tests'],
@@ -245,7 +245,7 @@ const systemTranslationsEn = {
     ],
     evidence: [
       'The undergraduate innovation project was formally completed.',
-      'Across 100-300 degree Celsius setpoints, overshoot remained within 2 degrees Celsius.',
+      'In tests heating quartz wool in air at 100–300 °C, overshoot remained within 2 degrees Celsius.',
       'After stabilization, fluctuation remained within 0.2 degrees Celsius.',
     ],
     limitations: ['The public page presents representative PT100 tests and does not generalize a single operating point to every condition.'],
@@ -258,7 +258,7 @@ const systemTranslationsEn = {
     tagline: 'Deploying diagnostic data, scientific computing, and immersive interaction to a physical Quest 3 headset.',
     summary: 'Built a fusion tokamak digital twin in Unity, connected dynamic diagnostic data and related computation scripts to an XR scene, and deployed it to Meta Quest 3.',
     outcome: 'Completed a VR digital-twin demo running on a physical Quest 3 headset.',
-    role: 'Project lead and XR interaction developer; contributed to PINN-related implementation.',
+    role: 'Project lead and XR interaction developer; developed interactive calculations.',
     imageAlt: 'Fusion tokamak digital twin running in VR',
     architectureAlt: 'Fusion tokamak VR digital-twin architecture',
     facts: ['Physical Quest 3', 'Dynamic diagnostic data', 'Public demo'],
@@ -266,7 +266,7 @@ const systemTranslationsEn = {
     flow: ['Diagnostic data', 'Data / computation scripts', 'Unity scene', 'XR interaction', 'Physical Quest 3'],
     contributions: [
       'Organized dynamic diagnostic tables and corresponding data and computation scripts, then connected them to the Unity scene.',
-      'Implemented XR interactions and PINN-related computing.',
+      'Built interactive recalculation, dynamic visualization and experimental data playback on an existing 3D model.',
       'Completed physical Meta Quest 3 deployment and a public demonstration.',
     ],
     evidence: [
@@ -283,10 +283,10 @@ const systemTranslationsEn = {
     category: 'AI Agent / Emotion Perception / Robot Interaction',
     tagline: 'From natural conversation to drink recommendation to physical robot delivery — a complete soft-hard interaction loop driven by emotion understanding.',
     summary: 'Built two versions across a 48-hour hardware hackathon and the Xiaomi University Hackathon: a physical robot delivery system and an emotion-sensing software interaction demo, covering voice dialogue, NRC emotion analysis, drink matching, specification adjustment, long-term memory, and robotic arm grasping.',
-    outcome: 'Hardware version: completed robot reception, following, grasping and delivery. Software version: entered Xiaomi Hackathon University Division top 10.',
+    outcome: 'Hardware version: completed robot reception, following, grasping and delivery. Software version: won a Xiaomi Hackathon University Division Merit Award.',
     role: 'Project lead and technical architecture design; built the entire backend service, emotion analysis mechanism, recommendation matching logic, and robot-side communication and execution.',
     imageAlt: 'EmoTender emotion-aware bartending robot project',
-    facts: ['Two hackathons', 'Xiaomi top 10', 'Agent + Robot', 'Public repository'],
+    facts: ['Two hackathons', 'Xiaomi Merit Award', 'Agent + Robot', 'Public repository'],
     challenge: 'Users express natural emotions and experiences. The system must extract verifiable emotion results from open-ended expression, then map them to deterministic robot actions and drink recommendations rather than executing unconstrained natural language.',
     flow: ['Voice / text input', 'Dialogue + NRC emotion analysis', 'Structured emotion + drink matching', 'Spec adjustment + confirm', 'Robot execution / UI display'],
     contributions: [
@@ -295,11 +295,11 @@ const systemTranslationsEn = {
       'Designed the NRC eight-category emotion analysis protocol, constraining model output to verifiable structured results and mapping emotion scores to target flavor vectors.',
       'Implemented drink matching and specification adjustment: cosine similarity ranking → LLM recommendation → user adjustment → six-dimensional flavor chart sync.',
       'Designed long-term memory and session history mechanisms, separating current emotion evidence from long-term preferences to prevent memory contamination of real-time judgment.',
-      'Built robot-side real-time communication, visual following, expression states, grasping, and delivery.',
+      'Integrated MediaPipe and YOLO for user tracking, located drinks visually and used the Galbot G1 SDK to grasp and adjust delivery to the user’s position.',
     ],
     evidence: [
       'Hardware version: completed reception, following, emotion dialogue, drink co-creation, grasping, and delivery in a full closed-loop live demo.',
-      'Software version: Xiaomi Hackathon University Division top 10, with a complete interactive emotion-perception demo.',
+      'Software version: Xiaomi Hackathon University Division Merit Award, with a complete interactive emotion-perception demo.',
       'Public repository includes Agent backend, Android APK, frontend, and tests.',
     ],
     limitations: [
