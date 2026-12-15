@@ -25,10 +25,11 @@ export function SiteLayout() {
       </a>
       <header className="site-header">
         <Link className="brand" to="/" aria-label={copy.shell.homeLabel} onClick={closeMenu}>
-          <span className="brand-mark">{siteMeta.mark}</span>
+          <svg className="monogram" viewBox="0 0 42 36" aria-hidden="true">
+            <path d="M3 5l8 13L21 5M11 18v13M24 14v17M24 20h13M37 5v26" fill="none" stroke="currentColor" strokeWidth="4.5"/>
+          </svg>
           <span className="brand-copy">
             <strong>{siteMeta.name}</strong>
-            <small>Systems · Control · AI</small>
           </span>
         </Link>
 
@@ -112,4 +113,3 @@ export function SiteLayout() {
     </div>
   )
 }
-

@@ -19,12 +19,15 @@ export function SkillsPage() {
       />
 
       <section className="shell skills-tree" aria-label={copy.skillsPage.treeLabel}>
-        <div className="skills-trunk" aria-hidden="true">
-          <span>Systems</span>
-          <strong>{copy.skillsPage.trunk}</strong>
-        </div>
+        <nav className="skills-trunk" aria-label={copy.skillsPage.treeLabel}>
+          {skillGroups.map(group => (
+            <a href={'#' + group.id} key={group.id}>
+              <span>{group.index}</span>{group.title}
+            </a>
+          ))}
+        </nav>
         {skillGroups.map((group) => (
-          <section className="skill-branch" aria-labelledby={`${group.id}-title`} key={group.id}>
+          <section id={group.id} className="skill-branch" aria-labelledby={`${group.id}-title`} key={group.id}>
             <div className="skill-branch-heading">
               <span>{group.index}</span>
               <div>

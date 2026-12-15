@@ -52,7 +52,12 @@ describe('multi-page portfolio', () => {
     renderAt(path)
 
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument()
-    expect(screen.getByText(new RegExp(proof))).toBeInTheDocument()
+    if (path === '/skills') {
+      expect(screen.getByRole('heading', { name: proof })).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: /Embedded Development/ })).toHaveAttribute('href', '#embedded-development')
+    } else {
+      expect(screen.getByText(new RegExp(proof))).toBeInTheDocument()
+    }
     await waitFor(() => expect(document.documentElement.lang).toBe('en'))
   })
 
@@ -266,6 +271,22 @@ describe('multi-page portfolio', () => {
     expect(screen.queryByText('Meta Quest 3')).not.toBeInTheDocument()
     expect(screen.queryByText('ArduPilot')).not.toBeInTheDocument()
     expect(screen.queryByText('MPC')).not.toBeInTheDocument()
+  })
+
+  test('links the featured research to the complete paper record', () => {
+    renderAt('/')
+    fireEvent.click(screen.getByRole('link', { name: '论文信息与获奖证书' }))
+    expect(screen.getByText('FEAI-20')).toBeInTheDocument()
+    expect(screen.getByText('2026.11.04 录用')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '查看研究方法' })).toHaveAttribute('href', '/systems/physics-residual-learning')
+  })
+
+  test('filters projects and restores the archive', () => {
+    renderAt('/systems')
+    fireEvent.click(screen.getByRole('button', { name: '机器人交互' }))
+    expect(screen.getAllByRole('article')).toHaveLength(3)
+    fireEvent.click(screen.getByRole('button', { name: '全部' }))
+    expect(screen.getAllByRole('article')).toHaveLength(8)
   })
 
   test('shows the bilingual FEAI award and links to its evidence', () => {

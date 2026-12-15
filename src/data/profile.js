@@ -23,7 +23,7 @@ export const honors = [
   {
     title: 'FEAI 2026 优秀论文奖（三等奖）',
     role: '第一作者 · 2026 年 12 月 12 日',
-    detail: '在 FEAI 2026 作 HL-2A 托卡马克电子温度剖面反演研究报告。',
+    paperId: 'FEAI-20',
     media: [
       { src: feaiMedia.certificate, label: '优秀论文奖证书' },
       { src: feaiMedia.presentation, label: 'FEAI 2026 会议报告现场' },
@@ -43,7 +43,7 @@ export const profileSummary = {
   eyebrow: '经历与成果',
   title: '仍在学习，也持续把想法做成可验证的系统。',
   description:
-    '目前就读于中山大学中法核工程与技术学院，关注机器人嵌入式软件、感知与控制算法。通过真实无人系统、Quest 3 遥操作与 PyTorch 建模积累工程经验，在无人船项目中应用 SAC 强化学习算法。',
+    '我在中山大学学习核工程与核技术，研究聚变等离子体诊断，也参与无人船、桌面机器人和 VR 遥操作系统的开发。',
 }
 
 export const educationEn = [
@@ -66,7 +66,7 @@ export const honorsEn = [
   {
     title: 'FEAI 2026 Outstanding Paper Award (Third Prize)',
     role: 'First author · December 12, 2026',
-    detail: 'Presented research on HL-2A tokamak electron temperature profile inversion at FEAI 2026.',
+    paperId: 'FEAI-20',
     media: [
       { src: feaiMedia.certificate, label: 'Outstanding Paper Award certificate' },
       { src: feaiMedia.presentation, label: 'Presenting at FEAI 2026' },
@@ -85,7 +85,7 @@ export const honorsEn = [
 export const profileSummaryEn = {
   eyebrow: 'Experience & Achievements',
   title: 'Still learning, while continuing to turn ideas into testable systems.',
-  description: 'I study at Sun Yat-sen University and focus on embedded robotics, perception, and control algorithms. My experience includes physical autonomous systems, Quest 3 teleoperation, and PyTorch modeling. I have also applied SAC reinforcement learning in the USV project.',
+  description: 'I study nuclear engineering at Sun Yat-sen University. My work includes fusion plasma diagnostics, autonomous vessels, desktop robots and VR teleoperation.',
 }
 
 export const publicExperience = {

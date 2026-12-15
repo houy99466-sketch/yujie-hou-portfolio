@@ -1,3 +1,4 @@
+import { Research } from '../components/Research.jsx'
 import { ArrowRight, Download, ExternalLink, GitBranch, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -19,10 +20,11 @@ export function ProfilePage() {
         aside={copy.profilePage.aside}
       />
 
+      <Research full />
       <div className="shell profile-grid">
         <section className="profile-section" aria-labelledby="education-title">
           <div className="profile-section-heading">
-            <span>01</span>
+            <span>02</span>
             <h2 id="education-title">{copy.profilePage.education}</h2>
           </div>
           <div className="timeline-list">
@@ -38,29 +40,16 @@ export function ProfilePage() {
 
         <section className="profile-section" aria-labelledby="honors-title">
           <div className="profile-section-heading">
-            <span>02</span>
+            <span>03</span>
             <h2 id="honors-title">{copy.profilePage.honors}</h2>
           </div>
           <ol className="honor-list">
-            {honors.map((honor, index) => (
+            {honors.filter(item => !item.paperId).map((honor, index) => (
               <li key={honor.title}>
                 <span>0{index + 1}</span>
                 <div>
                   <strong>{honor.title}</strong>
                   {honor.role ? <small>{honor.role}</small> : null}
-                  {honor.detail ? <p className="honor-detail">{honor.detail}</p> : null}
-                  {honor.media ? (
-                    <div className="honor-media">
-                      {honor.media.map(({ src, label }) => (
-                        <figure key={src}>
-                          <a href={src}>
-                            <img src={src} alt={label} loading="lazy" decoding="async" />
-                          </a>
-                          <figcaption>{label}</figcaption>
-                        </figure>
-                      ))}
-                    </div>
-                  ) : null}
                 </div>
               </li>
             ))}
@@ -70,11 +59,12 @@ export function ProfilePage() {
 
       <section className="shell profile-section public-experience" aria-labelledby="public-experience-title">
         <div className="profile-section-heading">
-          <span>03</span>
+          <span>04</span>
           <h2 id="public-experience-title">{publicExperience.title}</h2>
         </div>
         <div className="timeline-list">
           <article>
+            <img className="devcon" src="/assets/spacemit-devcon-portrait.webp" alt={copy.home.heroImageAlt} loading="lazy" />
             <h3>{publicExperience.name}</h3>
             <p>{publicExperience.description}</p>
             <Link className="section-more" to="/systems/ifocus">{publicExperience.linkLabel}<ArrowRight aria-hidden="true" size={18} /></Link>

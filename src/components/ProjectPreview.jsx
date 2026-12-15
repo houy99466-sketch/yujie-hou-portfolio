@@ -5,7 +5,7 @@ export function ProjectPreview({ system, priority = false }) {
   return (
     <article className="project-preview">
       <Link className="project-preview-link" to={`/systems/${system.slug}`}>
-        <figure>
+        <figure style={system.imageFit === 'contain' ? { '--preview': `url("${system.image}")` } : undefined}>
           <img
             src={system.image}
             alt={system.imageAlt}
@@ -26,4 +26,3 @@ export function ProjectPreview({ system, priority = false }) {
     </article>
   )
 }
-

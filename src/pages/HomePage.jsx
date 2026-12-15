@@ -1,3 +1,5 @@
+import { Flux } from '../components/Flux.jsx'
+import { Research } from '../components/Research.jsx'
 import { ArrowRight, GitBranch, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -9,62 +11,39 @@ import { useLanguage } from '../i18n/LanguageContext.jsx'
 
 export function HomePage() {
   const { language, copy } = useLanguage()
+  const en = language === 'en'
   const siteMeta = getSiteMeta(language)
   const systems = getSystems(language)
   const workflows = getWorkflows(language)
 
   return (
     <>
-      <section className="home-hero" aria-labelledby="home-title">
-        <div className="shell home-hero-layout">
-          <div className="home-hero-copy">
-            <p className="eyebrow">Portfolio · 2026</p>
-            <h1 id="home-title">{siteMeta.name}</h1>
-            <p className="home-role">{copy.home.role}</p>
-            <p className="home-statement">{copy.home.statement}</p>
+      <section className="mast" aria-labelledby="home-title">
+        <div className="shell mast-grid">
+          <div className="bio">
+            <p className="kicker">SUN YAT-SEN UNIVERSITY</p>
+            <div className="name"><h1 id="home-title">{siteMeta.name}</h1><span>{en ? '侯宇杰' : 'Yujie Hou'}</span></div>
+            <h2>{en ? 'Robotics & fusion research' : '机器人控制与聚变研究'}</h2>
+            <p>{en ? 'I study nuclear engineering at Sun Yat-sen University. I build control systems for autonomous vessels and robots, and use deep learning to reconstruct plasma temperature profiles.' : '我是中山大学核工程与核技术专业本科生。我为无人船和机器人开发感知与控制系统，也用深度学习研究聚变等离子体诊断。'}</p>
             <div className="home-actions">
-              <Link className="action action-primary" to="/systems">
-                {copy.home.exploreSystems}
-                <ArrowRight aria-hidden="true" size={18} />
-              </Link>
-              <Link className="action action-outline" to="/contact">
-                <Mail aria-hidden="true" size={18} />
-                {copy.home.welcome}
-              </Link>
-            </div>
-            <div className="home-meta" aria-label={copy.home.overview}>
-              <span>{copy.home.identity}</span>
-              <span>{copy.home.publicCount}</span>
+              <Link className="action action-primary" to="/systems">{copy.home.exploreSystems}<ArrowRight size={18}/></Link>
+              <Link className="action action-ghost-light" to="/contact"><Mail size={17}/>{copy.home.welcome}</Link>
             </div>
           </div>
-          <figure className="home-hero-photo">
-            <img
-              src="/assets/spacemit-devcon-portrait.webp"
-              alt={copy.home.heroImageAlt}
-              width="1800"
-              height="1350"
-              fetchPriority="high"
-            />
-            <figcaption>
-              <span>{copy.home.heroImageCaption}</span>
-              <Link to="/systems/ifocus" aria-label={copy.home.heroImageLink}>
-                <ArrowRight aria-hidden="true" size={18} />
-              </Link>
-            </figcaption>
-          </figure>
+          <Flux />
         </div>
       </section>
+      <Research />
 
       <section className="home-section shell" aria-labelledby="selected-systems-title">
-        <div className="section-lead">
-          <div>
-            <p className="eyebrow">{copy.home.systemsEyebrow}</p>
-            <h2 id="selected-systems-title">{copy.home.systemsTitle}</h2>
+        <div className="collection">
+          <div><p className="kicker">02 &nbsp; / &nbsp; SELECTED WORK</p>
+            <h2 id="selected-systems-title">{en ? 'Selected projects' : '精选工程项目'}</h2>
           </div>
-          <p>{copy.home.systemsDescription}</p>
+          <Link className="read" to="/systems">{copy.home.publicCount}<ArrowRight size={18}/></Link>
         </div>
         <div className="project-preview-grid">
-          {systems.map((system, index) => (
+          {systems.filter(item => ['jingtuzhihang', 'quest-teleoperation', 'emotender', 'ifocus'].includes(item.slug)).map((system, index) => (
             <ProjectPreview system={system} priority={index < 2} key={system.slug} />
           ))}
         </div>
@@ -78,8 +57,8 @@ export function HomePage() {
         <div className="shell">
           <div className="section-lead section-lead-dark">
             <div>
-              <p className="eyebrow eyebrow-light">{copy.home.workflowsEyebrow}</p>
-              <h2 id="workflow-band-title">{copy.home.workflowsTitle}</h2>
+              <p className="eyebrow eyebrow-light">03 &nbsp; / &nbsp; AI WORKFLOWS</p>
+              <h2 id="workflow-band-title">{en ? 'AI workflows' : 'AI 工具流'}</h2>
             </div>
             <p>{copy.home.workflowsDescription}</p>
           </div>
@@ -119,4 +98,3 @@ export function HomePage() {
     </>
   )
 }
-
