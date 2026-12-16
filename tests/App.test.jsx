@@ -82,6 +82,20 @@ describe('multi-page portfolio', () => {
     )
   })
 
+  test('pairs the Hong Kong team and award photos with an on-demand demo',()=>{
+    const {unmount}=renderAt('/')
+    expect(screen.getByRole('img',{name:/iFocus 队友/})).toHaveAttribute('src','/assets/physical-ai-hackathon-team.webp')
+    expect(screen.getByRole('img',{name:/K3 智算先鋒獎/})).toHaveAttribute('src','/assets/ifocus-cover.webp')
+    unmount()
+    renderAt('/systems/ifocus')
+    const demo=screen.getByLabelText('iFocus 香港黑客松现场演示')
+    expect(demo).toHaveAttribute('src','/assets/ifocus-demo.mp4')
+    expect(demo).toHaveAttribute('controls')
+    expect(demo).toHaveAttribute('preload','none')
+    fireEvent.click(screen.getByText('EN'))
+    expect(screen.getByLabelText(/iFocus demo/)).toBe(demo)
+  })
+
   test('connects the three hardware projects and both Xiaomi photos',()=>{
     renderAt('/')
     for(const slug of ['pre-weld-assembly','yunchi','jingtuzhihang']){

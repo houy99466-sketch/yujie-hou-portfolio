@@ -33,6 +33,23 @@ export function SystemDetailPage() {
 
       <DetailSection id="challenge" number="01" title={copy.systemDetail.challenge}>
         <p className="detail-lead">{system.challenge}</p>
+        {slug === 'ifocus' && (
+          <figure id="demo" className="ifocus-demo">
+            <video
+              controls
+              playsInline
+              preload="none"
+              src="/assets/ifocus-demo.mp4"
+              poster="/assets/ifocus-demo.webp"
+              aria-label={language === 'zh' ? 'iFocus 香港黑客松现场演示' : 'iFocus demo at the Hong Kong Physical AI Hackathon'}
+            />
+            <figcaption>
+              {language === 'zh'
+                ? '香港 Physical AI 黑客松 · 在手机上设定任务，电脑判断当前操作是否偏离目标，机械臂通过表情和动作提醒用户。'
+                : 'Hong Kong Physical AI Hackathon · The user sets a task on the phone. The PC checks whether their activity matches it, and the arm responds with expressions and gestures.'}
+            </figcaption>
+          </figure>
+        )}
         <div className="outcome-line">
           <span>{copy.systemDetail.outcome}</span>
           <strong>{system.outcome}</strong>

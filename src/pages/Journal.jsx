@@ -12,6 +12,8 @@ const order=[0,2,1,3,4,5]
 const path=i=>'/systems/'+data[i].slug
 const tags=['MuJoCo · reBot B601-RS · SO-ARM101 · B601-DM','ArduPilot · Jetson Orin Nano · Gazebo · SAC','AgileX PiPER × 2 · CAN · 3D scanning','HL-2A · ECE · Thomson scattering · PyTorch','Quest 3 · ESP32 · STM32F103','PT100 · PID · Python']
 const photos={
+ 'physical-ai-hackathon-team':['香港 Physical AI 黑客松 · 和 iFocus 队友在工位旁','At our workbench · Hong Kong Physical AI Hackathon'],
+ 'ifocus-cover':['iFocus 团队 · K3 智算先鋒獎','iFocus team · K3 Intelligent Computing Prize'],
  innox:['云尺团队 · 深科创极客营松灵机器人赛道冠军','YunChi team · AgileX Track Champion, Geek Camp'],
  talk:['深科创 XDay · 在台上讲双臂扫描实验','Presenting our scanning experiments at XDay'],
  trophy:['松灵机器人赛道奖牌','AgileX track award'],
@@ -21,7 +23,7 @@ const photos={
  extra:['号外！这回我们仨上了头版。','Breaking news! The three of us made the front page.']
 }
 function useIndex(){return Number(useLanguage().language==='en')}
-function Gallery({items=['innox','team','spacemit','opening','extra']}){
+function Gallery({items=['innox','team','spacemit','physical-ai-hackathon-team','ifocus-cover','opening','extra']}){
  const l=useIndex()
  return <div className="album">{items.map(n=><figure key={n} className={'shot-'+n}><Zoom src={'/assets/'+n+'.webp'} alt={photos[n][l]}/><figcaption>{photos[n][l]}</figcaption></figure>)}</div>
 }
@@ -83,7 +85,7 @@ export function Home(){
  {i===1?<figure><Zoom src={d.cover} alt={d.title[l]}/><figcaption>{d.caption[l]}</figcaption></figure>:<Film i={i}/>}
  <div><small>{l?d.date:dates[i]}</small><h3><Link to={path(i)}>{d.title[l]}</Link></h3><p>{d.question[l]}</p><p><strong>{d.metric}</strong> · {d.result[l]}</p><Link className="readmore" to={path(i)}>{l?'Explore project':'查看项目'} <ArrowRight size={17}/></Link></div></article>})}</section>
  <section><h2>{l?'Publication':'论文'}</h2><Paper/></section>
- <section><h2>{l?'Beyond the lab':'实验室之外'}</h2><Gallery/></section></div>
+ <section id="beyond-the-lab"><h2>{l?'Beyond the lab':'实验室之外'}</h2><Gallery/></section></div>
 }
 export function Projects(){
  const l=useIndex(),[filter,set]=useState(0)

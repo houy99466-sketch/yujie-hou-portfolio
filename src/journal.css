@@ -59,8 +59,12 @@
 .paper-entry{grid-template-columns:32% 1fr;gap:5%}
 .paper-entry h3{font-size:23px;line-height:1.4}
 .album{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.album:has(.shot-extra){grid-template-columns:1fr 1fr .85fr}
-.album .shot-extra{grid-column:3;grid-row:1/3;display:flex;flex-direction:column}
+.album:has(.shot-extra){grid-template-columns:repeat(3,minmax(0,1fr)) 1.08fr}
+.album .shot-physical-ai-hackathon-team .zoom img,.album .shot-ifocus-cover .zoom img{object-fit:contain;background:#eff1f3}
+.ifocus-demo{margin:28px 0 0}
+.ifocus-demo video{display:block;width:100%;aspect-ratio:16/9;background:#101821;border-radius:12px}
+.ifocus-demo figcaption{color:#45505d;font-size:14px;line-height:1.6;margin-top:10px}
+.album .shot-extra{grid-column:4;grid-row:1/3;display:flex;flex-direction:column}
 .album .shot-extra>.zoom{flex:1;min-height:0;position:relative}
 .album .shot-extra>.zoom img{position:absolute;inset:0;height:100%;object-fit:contain;background:#fff}
 .album:has(figure:only-child){display:block}
@@ -135,3 +139,4 @@
 .yj-page .shot-talk .zoom img{object-fit:contain;background:#eff1f3}
 .yj-page dialog a{font-size:14px;color:var(--blue)}
 .yj-page .shot-team:only-child img{aspect-ratio:4/3}
+@media(max-width:720px){.album:has(.shot-ifocus-cover) :is(.shot-spacemit,.shot-opening,.shot-extra){order:1}}
