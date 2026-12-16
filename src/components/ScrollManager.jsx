@@ -1,3 +1,4 @@
+import studies from '../data/studies.json'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
@@ -9,12 +10,15 @@ import { useLanguage } from '../i18n/LanguageContext.jsx'
 function getPageTitle(pathname, language, copy) {
   const normalizedPathname = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
   const siteMeta = getSiteMeta(language)
+  const project = studies.find(d => normalizedPathname === '/systems/' + d.slug)
+  if (project) return project.title[Number(language==='en')] + ' | ' + siteMeta.name
   const routeTitles = {
+    '/publications': (language==='en'?'Publications':'论文')+' | '+siteMeta.name,
     '/': siteMeta.title,
-    '/systems': `${copy.routeTitles.systems} | ${siteMeta.name}`,
+    '/systems': (language==='en'?'Projects':'项目') + ' | ' + siteMeta.name,
     '/ai-workflows': `${copy.routeTitles.workflows} | ${siteMeta.name}`,
     '/skills': `${copy.routeTitles.skills} | ${siteMeta.name}`,
-    '/profile': `${copy.routeTitles.profile} | ${siteMeta.name}`,
+    '/profile': (language==='en'?'About me':'关于我') + ' | ' + siteMeta.name,
     '/contact': `${copy.routeTitles.contact} | ${siteMeta.name}`,
   }
   if (routeTitles[normalizedPathname]) return routeTitles[normalizedPathname]
@@ -53,3 +57,5 @@ export function ScrollManager() {
 
   return null
 }
+
+

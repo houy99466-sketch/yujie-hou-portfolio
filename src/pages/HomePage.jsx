@@ -314,8 +314,8 @@ export function HomePage() {
             )}
           </p>
           <div className="pair">
-            <a className="primary" href="mailto:2110474083@qq.com">
-              2110474083@qq.com <ArrowUpRight />
+            <a className="primary" href="mailto:houy99466@gmail.com">
+              houy99466@gmail.com <ArrowUpRight />
             </a>
             <a className="outline" href={publicLinks.github}>
               GitHub <ArrowUpRight />

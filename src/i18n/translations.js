@@ -142,7 +142,7 @@ export const translations = {
       closeMenu: 'Close navigation menu',
       language: 'Language selection',
       portfolio: 'Portfolio PDF',
-      downloadPortfolio: 'Download Chinese portfolio PDF',
+      downloadPortfolio: 'Download English portfolio PDF',
       footerDescription: 'Robot learning and motion control',
       email: 'Contact',
       profile: 'Experience & Achievements',
@@ -237,7 +237,7 @@ export const translations = {
       code: 'Code & public projects',
       viewGithub: 'View GitHub',
       materials: 'Selected project material',
-      download: 'Download Chinese portfolio PDF',
+      download: 'Download English portfolio PDF',
     },
     contactPage: {
       title: 'Get in Touch',

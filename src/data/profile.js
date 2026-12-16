@@ -7,7 +7,7 @@ export const education = [
   {
     institution: '中山大学',
     program: '中法核工程与技术学院，核工程与核技术专业本科',
-    detail: '2024 至今 · 大三 · GPA 3.3 · 已通过英语四级、六级',
+    detail: '2024 至今 · 大三 · 专业 GPA 3.4/4.0 · 雅思 7.0 · 已通过英语四级、六级',
   },
   {
     institution: '创业管理辅修',
@@ -18,8 +18,8 @@ export const education = [
 
 export const honors = [
   {title:'云尺 · 深科创秋季极客营松灵机器人赛道冠军',role:'机械臂控制与路演汇报'},
-  { title: '国创赛 · 已确认至少获省赛银奖', role: '鲸途智航项目技术负责人' },
-  { title: '小米黑客马拉松高校赛区优胜奖', role: 'EmoTender 项目统筹 / 技术架构设计' },
+  { title: '国创赛 · 省赛银奖', role: '鲸途智航项目技术负责人' },
+  { title: '小米黑客马拉松高校赛区优秀奖', role: 'EmoTender 项目统筹 / 技术架构设计' },
   { title: '华数杯数学建模比赛国家三等奖' },
   {
     title: 'FEAI 2026 优秀论文奖（三等奖）',
@@ -51,7 +51,7 @@ export const educationEn = [
   {
     institution: 'Sun Yat-sen University',
     program: 'Sino-French Institute of Nuclear Engineering and Technology, B.Eng. in Nuclear Engineering and Technology',
-    detail: '2024 - Present · Third year · GPA 3.3 · CET-4 and CET-6 passed',
+    detail: '2024 - Present · Third year · Major GPA 3.4/4.0 · IELTS 7.0 · CET-4 and CET-6 passed',
   },
   {
     institution: 'Minor in Entrepreneurship Management',
@@ -62,7 +62,7 @@ export const educationEn = [
 
 export const honorsEn = [
   {title:'YunChi · AgileX Track Champion, Geek Camp 2026',role:'Motion control and presentation'},
-  { title: 'China International College Students’ Innovation Competition · Provincial Silver or higher', role: 'Jingtu Zhihang project technical lead' },
+  { title: 'China International College Students’ Innovation Competition · Provincial Silver', role: 'Jingtu Zhihang project technical lead' },
   { title: 'Xiaomi Hackathon University Division — Merit Award', role: 'EmoTender project lead / technical architecture' },
   { title: 'Third Prize, Huashu Cup National Mathematical Modeling Competition' },
   {
@@ -109,3 +109,4 @@ export function getProfileData(language = 'zh') {
     ? { education: educationEn, honors: honorsEn, profileSummary: profileSummaryEn, publicExperience: publicExperienceEn }
     : { education, honors, profileSummary, publicExperience }
 }
+

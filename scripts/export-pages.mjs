@@ -7,7 +7,7 @@ import { systems } from '../src/data/systems.js'
 import { workflows } from '../src/data/workflows.js'
 
 export const pageRoutes = [
-  'systems',
+  'systems', 'publications', 'systems/pre-weld-assembly',
   ...systems.map(({ slug }) => `systems/${slug}`),
   'ai-workflows',
   ...workflows.map(({ slug }) => `ai-workflows/${slug}`),
@@ -59,3 +59,4 @@ if (process.argv[1] && resolve(process.argv[1]) === currentFile) {
 
   await exportPages(distDirectory, outputDirectory)
 }
+

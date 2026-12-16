@@ -96,7 +96,7 @@ export function ProfilePage() {
               </span>
               <ExternalLink aria-hidden="true" size={17} />
             </a>
-            <a className="contact-row" href={publicLinks.portfolio} aria-label={copy.profilePage.download} download>
+            <a className="contact-row" href={language === 'en' ? publicLinks.portfolioEn : publicLinks.portfolio} aria-label={copy.profilePage.download} download>
               <Download aria-hidden="true" />
               <span>
                 <small>{copy.profilePage.materials}</small>

@@ -9,6 +9,8 @@ import { RelatedLinks } from '../components/RelatedLinks.jsx'
 import { getSystem, getSystems } from '../data/systems.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 
+const diagrams = new Set(["jingtuzhihang", "yunchi", "physics-residual-learning", "quest-teleoperation", "thermal-control"])
+
 export function SystemDetailPage() {
   const { slug } = useParams()
   const { language, copy } = useLanguage()
@@ -16,6 +18,7 @@ export function SystemDetailPage() {
 
   if (!system) return <Navigate to="/systems" replace />
 
+  const diagram = diagrams.has(system.slug) ? '/assets/architecture/' + system.slug + '.svg' : null
   const systems = getSystems(language)
   const related = systems.filter((item) => item.slug !== system.slug).slice(0, 2)
 
@@ -37,7 +40,16 @@ export function SystemDetailPage() {
       </DetailSection>
 
       <DetailSection id="architecture" number="02" title={copy.systemDetail.architecture} tone="soft">
-        <FlowDiagram steps={system.flow} label={`${system.title}${copy.systemDetail.flowSuffix}`} />
+        {diagram ? (
+          <figure className="architecture-figure">
+            <a href={diagram} target="_blank" rel="noreferrer">
+              <img src={diagram} alt={system.title + ' · ' + copy.systemDetail.architecture} loading="lazy" />
+              <figcaption>{language === 'zh' ? '在新标签页查看完整架构图 ↗' : 'Open full-size diagram ↗'}</figcaption>
+            </a>
+          </figure>
+        ) : (
+          <FlowDiagram steps={system.flow} label={`${system.title}${copy.systemDetail.flowSuffix}`} />
+        )}
         {system.architectureImage ? (
           <figure className="architecture-figure">
             <img src={system.architectureImage} alt={system.architectureAlt} loading="lazy" />

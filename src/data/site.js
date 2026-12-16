@@ -33,7 +33,7 @@ export const contactInfo = {
   degree: '核工程与核技术本科 · 创业管理辅修',
   focus: '机器人、控制、数字孪生与 AI 系统',
   wechat: 'Hyj032979',
-  email: '2110474083@qq.com',
+  email: 'houy99466@gmail.com',
 }
 
 export const contactInfoEn = {
@@ -42,12 +42,13 @@ export const contactInfoEn = {
   degree: 'Nuclear Engineering and Technology · Minor in Entrepreneurship Management',
   focus: 'Robotics, control, digital twins, and AI systems',
   wechat: 'Hyj032979',
-  email: '2110474083@qq.com',
+  email: 'houy99466@gmail.com',
 }
 
 export const publicLinks = {
   cv: '/downloads/Yujie_Hou_CV_EN.pdf',
   github: 'https://github.com/houy99466-sketch',
+  portfolioEn: '/downloads/Yujie_Hou_Robotics_Portfolio_EN.pdf',
   portfolio: '/downloads/Yujie_Hou_Selected_Projects_Portfolio_ZH.pdf',
   uavDemo: 'https://www.bilibili.com/video/BV1NZJn6XEBW/',
   vrDemo: 'https://www.bilibili.com/video/BV1bgJp6YEde/',

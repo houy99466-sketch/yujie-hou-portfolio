@@ -1,0 +1,949 @@
+[
+  {
+    "slug": "pre-weld-assembly",
+    "date": "OCT 2026 — PRESENT",
+    "title": [
+      "自动化焊接 · 焊前装配",
+      "Pre-weld robotic assembly"
+    ],
+    "question": [
+      "工件移位后，机械臂怎样调整下一步动作？",
+      "How should the arm respond when a part moves?"
+    ],
+    "role": [
+      "四人团队 · 机械臂控制负责人",
+      "Arm control lead · Four-person team"
+    ],
+    "intro": [
+      "我从四销插装仿真开始，搭建机械臂控制系统，把视觉团队提供的位姿转化为抓取动作。团队已完成异形工件的乱序抓取、摆正、搬运和对齐，焊接工序仍待实现。",
+      "I built the arm controller, starting with simulated insertion and later translating vision estimates into grasp motions. The team demonstrated picking, reorienting, transferring and aligning irregular parts. Welding remains a separate next step."
+    ],
+    "metric": "4",
+    "result": [
+      "实机完成四销插装，执行前录入已知坐标",
+      "Pins inserted on hardware using premeasured coordinates"
+    ],
+    "cover": "/assets/cases/pre-weld-assembly/sim46.jpg",
+    "caption": [
+      "MuJoCo 单销仿真原始画面 · 实机结果另行验证",
+      "MuJoCo single-pin run · Hardware results were assessed separately"
+    ],
+    "sections": [
+      {
+        "images": [
+          "/assets/cases/pre-weld-assembly/system.svg"
+        ],
+        "title": [
+          "三种任务，三种获得目标动作的方式",
+          "Three ways to specify a motion"
+        ],
+        "text": [
+          [
+            "目标在哪里？",
+            "Where is the target?"
+          ],
+          [
+            "视觉抓取使用队友输出的工件位姿。我标定腕部相机，把目标从相机系变换到机械臂基坐标系。四销插装则直接使用预先测量的工件和孔位坐标。",
+            "For grasping, I calibrated the wrist camera and transformed the vision team’s object poses into the arm base frame. For four-pin insertion, I used measured part and hole coordinates directly."
+          ],
+          [
+            "动作从哪里来？",
+            "Where does motion come from?"
+          ],
+          [
+            "在实验室，我通过运动学和轨迹插值生成动作。BoHack 期间，另一套装配任务由操作者带动主臂，我实现向从臂的关节映射、记录与回放。",
+            "In the lab, kinematics and interpolation generated the motion. At BoHack, a separate assembly task used an operator-driven leader arm. I implemented joint mapping, recording and replay on the follower."
+          ],
+          [
+            "三条独立验证路径 · 视觉定位没有用于实机四销插装。",
+            "Three separate tests. The hardware insertion sequence used no vision."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/pre-weld-assembly/sim14.jpg",
+          "/assets/cases/pre-weld-assembly/sim34.jpg",
+          "/assets/cases/pre-weld-assembly/sim58.jpg",
+          "/assets/cases/pre-weld-assembly/sim65.jpg"
+        ],
+        "title": [
+          "从仿真轨迹到实机四销插装",
+          "From a simulated path to physical insertion"
+        ],
+        "text": [
+          [
+            "仿真中的路径",
+            "Simulated motion"
+          ],
+          [
+            "我搭建 MuJoCo 环境并完成机械臂建模。相邻路点之间，位置沿直线插值，姿态用四元数球面插值。调用已有的阻尼最小二乘逆解器，逐步计算关节位置目标。",
+            "I modeled the arm in MuJoCo. Between tool waypoints I interpolated positions linearly and orientations with quaternion SLERP. An existing damped least-squares solver supplied joint targets at each step."
+          ],
+          [
+            "实机上的前提",
+            "On the B601-RS"
+          ],
+          [
+            "工件移动数毫米后，我在调试台更新对应坐标，再由机械臂完成四销插装。执行时无需人工干预，但系统仍依赖执行前的测量和坐标更新。",
+            "After moving a part by a few millimeters, I updated its coordinates in the console. The arm then inserted all four pins without further intervention. This test still required measurement before execution."
+          ],
+          [
+            "同一次单销仿真录像的四个时刻 · 时间为视频时间。",
+            "Four frames from one simulated insertion. Labels show elapsed video time."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/pre-weld-assembly/seating.svg"
+        ],
+        "title": [
+          "插入深度够了，为什么仍然失败？",
+          "Why seating depth alone was insufficient"
+        ],
+        "text": [
+          [
+            "同时检查三个量",
+            "Three acceptance checks"
+          ],
+          [
+            "我检查插入深度、横向偏移和倾角。第四销位在首次落座时已插入 29 mm，横向偏移 0.81 mm，均满足要求。但倾角 2.92°，超过 1° 的限制。",
+            "I checked depth, lateral offset and tilt. At the fourth location the pin reached 29 mm depth with 0.81 mm lateral offset. Both met the criteria, but 2.92° of tilt exceeded the 1° limit."
+          ],
+          [
+            "用失败定位问题",
+            "What the failure revealed"
+          ],
+          [
+            "第二销位在扶正后通过静置检查。第四销位受夹爪接触位置限制，扶正后仍未通过。该次仿真有三个销位通过，结果只描述这一次序列。",
+            "The second pin passed after a corrective motion. At the fourth location the gripper contact geometry limited the correction. Three positions passed in this run. That count describes one simulation sequence."
+          ],
+          [
+            "蓝色为首次倾角达标，橙色为超限。右列显示最终结果。",
+            "Bars show tilt before correction. The right column shows the final outcome."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/pre-weld-assembly/calibration.svg"
+        ],
+        "title": [
+          "把相机中的工件放回机器人坐标系",
+          "From a camera pose to a grasp target"
+        ],
+        "text": [
+          [
+            "腕部相机标定",
+            "Wrist camera calibration"
+          ],
+          [
+            "我使用 ChArUco 标定板和 19 组位姿拟合手眼变换。将基座到末端、末端到相机、相机到工件的变换依次相乘，得到基坐标系中的目标位姿。",
+            "I used 19 poses of a ChArUco board to fit the hand–eye transform. I composed the base-to-tool, tool-to-camera and camera-to-object transforms to locate the part in the base frame."
+          ],
+          [
+            "怎样验证坐标变换？",
+            "Checking consistency"
+          ],
+          [
+            "将 4 组留出视角的标定板角点变换到基坐标系，与拟合组角点的平均位置比较。逐视角 RMS 偏差为 1.58–4.72 mm，反映跨视角一致性，不能替代抓取精度测试。",
+            "I compared transformed board corners in four held-out views against their mean positions in the fitting set. Per-view RMS deviations of 1.58–4.72 mm measure consistency across views. Grasp accuracy requires a separate test."
+          ],
+          [
+            "角点位置偏差按视角单独计算，包含姿态变化的影响。",
+            "Each view is scored separately. Orientation errors also shift the board corners."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/pre-weld-assembly/trace.svg"
+        ],
+        "title": [
+          "把示教动作变成可分析的数据",
+          "Turning a demonstration into joint data"
+        ],
+        "text": [
+          [
+            "BoHack · 主从映射",
+            "BoHack leader–follower rig"
+          ],
+          [
+            "以两臂起始关节角为基准，将 SO-ARM101 的相对角度变化逐轴调整方向和增益，施加限位与速度约束后驱动 B601-DM。我搭建了 ACT 环境并制作示教数据集。",
+            "I mapped SO-ARM101 joint changes onto the B601-DM starting pose with per-axis signs, gains, joint limits and speed limits. I set up the ACT environment and prepared a demonstration dataset."
+          ],
+          [
+            "实验室 · 回正动作",
+            "Lab reorientation trial"
+          ],
+          [
+            "另一次实验室示教记录了 848 个时间点的六轴与夹爪状态。图中展示四条轨迹。下一步希望验证策略能否在工件偏移时修正动作，尚未训练装配策略。",
+            "A separate lab recording contains 848 samples of six joints and the gripper. Four channels are shown. My next question is whether a policy can correct for shifted parts. Assembly policy training has not started."
+          ],
+          [
+            "原始示教序列 · 2026 年 11 月 26 日 · 图中不涉及策略推理。",
+            "Recorded demonstration · 26 Nov 2026 · No learned policy was running."
+          ]
+        ]
+      }
+    ],
+    "pdf": [
+      "/downloads/01_pre-weld-assembly_CN.pdf",
+      "/downloads/01_pre-weld-assembly_EN.pdf"
+    ]
+  },
+  {
+    "slug": "jingtuzhihang",
+    "date": "APR — OCT 2026",
+    "title": [
+      "鲸途智航",
+      "Autonomous surface vessel"
+    ],
+    "question": [
+      "抵达航点之后，怎样留在原处？",
+      "How can a boat hold position after reaching a waypoint?"
+    ],
+    "role": [
+      "鲸途海洋科技联创 · 国创赛技术负责人",
+      "Co-founder, Jingtu Marine Technology · Competition technical lead"
+    ],
+    "intro": [
+      "我负责船端自主控制、强化学习定点保持和地面站开发。合作方提供无人机与飞控，我们在湖面联调两架无人机和一艘船。",
+      "I built the vessel controller, trained a station-keeping policy and adapted the ground station. We tested the boat with two drones supplied by our flight-control partner."
+    ],
+    "metric": "≈ 0.5 m",
+    "result": [
+      "平静水面稳定后的典型观测半径",
+      "Typical observed radius after settling in calm water"
+    ],
+    "cover": "/assets/cases/jingtuzhihang/uav-usv-cover.webp",
+    "caption": [
+      "湖面联调现场 · 中国国际大学生创新大赛省级银奖",
+      "Lake trials · Provincial silver, China International College Students’ Innovation Competition"
+    ],
+    "sections": [
+      {
+        "images": [
+          "/assets/cases/jingtuzhihang/system.svg"
+        ],
+        "title": [
+          "三种任务，三条控制路径",
+          "Three tasks, three control paths"
+        ],
+        "text": [
+          [
+            "模式切换",
+            "Mode selection"
+          ],
+          [
+            "导航时，激光雷达更新二维栅格，GPS 和陀螺仪反馈船体状态。我在 ArduPilot 上调节航向角、转向角速度和航速控制环，应对水流与转弯惯性。",
+            "For navigation, LiDAR refreshed a 2D grid while GPS and gyroscope readings tracked the boat. I tuned heading, yaw-rate and speed loops in ArduPilot to handle current and turning inertia."
+          ],
+          [
+            "视觉跟随",
+            "Visual steering"
+          ],
+          [
+            "我采集并标注靶形标志图像，微调 YOLOv8，在 Jetson 上按标志大小和方位修正航向。航速保持恒定。定点模式则由 SAC 直接生成两路推进指令。",
+            "I labeled target images and fine-tuned YOLOv8. On the Jetson, target size and bearing guided steering at constant speed. In station-keeping mode, SAC generated both thrust commands."
+          ],
+          [
+            "单体差速船 · Jetson Orin Nano 与 Pixhawk 6C Mini 有线连接",
+            "Differential-thrust monohull · Wired Jetson Orin Nano and Pixhawk 6C Mini"
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/jingtuzhihang/paths.svg"
+        ],
+        "title": [
+          "局部规划绕不过去时",
+          "When local planning stalled"
+        ],
+        "text": [
+          [
+            "一次失败的尝试",
+            "A local minimum"
+          ],
+          [
+            "我用 C++ 分别实现 DWA 和 A*。面对约 2 m × 2 m 的障碍物，DWA 曾陷入局部最优，船无法绕到障碍物后方。",
+            "I implemented DWA and A* in C++. In trials with an obstacle roughly 2 m square, the local planner became trapped in a local minimum and failed to find a way around it."
+          ],
+          [
+            "把绕行纳入搜索",
+            "Searching for a detour"
+          ],
+          [
+            "最终采用 A* 在实时栅格中搜索绕行路径。GPS 漂移时重新获取定位并重置参考点。算法将 10 m 设为避障触发距离，1 m 设为最小净距。",
+            "I switched to A* on a live occupancy grid. When GPS drifted, I reacquired a fix and reset the reference point. I set the avoidance trigger to 10 m and the required clearance to 1 m."
+          ],
+          [
+            "路径为原理示意，10 m 和 1 m 均为配置值，实船净距未测量。",
+            "Illustrative routes. The two distances are settings. Actual clearance was not measured."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/jingtuzhihang/policy.svg"
+        ],
+        "title": [
+          "让推进器抵消持续变化的水流",
+          "Learning to counter changing currents"
+        ],
+        "text": [
+          [
+            "01  仿真训练",
+            "01  Training"
+          ],
+          [
+            "在 Gazebo 中，我让流速和流向在同一轮内持续变化。通过 ROS 2 和 Gym 接口接入 Stable-Baselines3 的 SAC，依据位置偏差、接近路径和控制量设计奖励，抑制越过目标点的动作。",
+            "I varied current speed and direction within each Gazebo episode. Using ROS 2, Gym and SAC from Stable-Baselines3, I shaped the reward around distance, approach path and control effort to discourage overshoot."
+          ],
+          [
+            "02  实船部署",
+            "02  Deployment"
+          ],
+          [
+            "策略在 Jetson 上由 GPS 与陀螺仪反馈计算左右推力，经飞控执行。平静水面上，稳定后船体通常保持在距目标约 0.5 m 内。测试没有记录误差分布。",
+            "The Jetson mapped GPS and gyro readings to twin thrust commands via Pixhawk. In calm water the boat typically stayed within about 0.5 m after settling. No error distribution was logged."
+          ],
+          [
+            "我独立完成环境接入、扰动设置、奖励设计、训练调参与部署。",
+            "I integrated the environment, configured disturbances, designed rewards, trained the policy and deployed it."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/jingtuzhihang/ground.svg"
+        ],
+        "title": [
+          "地面站与无人机各算什么？",
+          "Where is the flight path computed?"
+        ],
+        "text": [
+          [
+            "配置任务",
+            "Setting a mission"
+          ],
+          [
+            "我为地面站增加跟踪对象和参数设置。演示视频 18.7 秒处，界面显示水平偏距 30 m、高度偏差 20 m、环绕角速度 10°/s。",
+            "I added target selection and orbit settings to the ground station. At 18.7 seconds the trial video shows a horizontal offset of 30 m, a height difference of 20 m and an angular speed of 10°/s."
+          ],
+          [
+            "更新目标",
+            "Updating the target"
+          ],
+          [
+            "任务下发后，合作方飞控根据不断变化的船位更新无人机轨迹。船端负责执行自己的航行任务，并将状态传回同一地图。",
+            "Once configured, the partner’s flight controller updated the drone trajectory as the boat moved. The boat executed its own mission and returned telemetry to the shared map."
+          ],
+          [
+            "上述数字是演示时的指令参数，未用作跟随精度指标。",
+            "The values are command settings. They do not measure tracking accuracy."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/jingtuzhihang/map6.jpg",
+          "/assets/cases/jingtuzhihang/map23.jpg",
+          "/assets/cases/jingtuzhihang/map40.jpg",
+          "/assets/cases/jingtuzhihang/map59.jpg"
+        ],
+        "title": [
+          "两架无人机、一艘船、一套地面站",
+          "Two drones, one boat, one ground station"
+        ],
+        "text": [
+          [
+            "通信与调度",
+            "Ground station"
+          ],
+          [
+            "合作方的飞控采用不同的数据位定义。我在 QGroundControl 中适配字段，增加设备管理、地图显示、任务下发及模式切换，操作人员可选跟踪对象和环绕参数。",
+            "The partner’s flight controller used different bit assignments. I adapted QGroundControl to handle those fields, display all vehicles on a map, dispatch missions and select tracking targets and orbit parameters."
+          ],
+          [
+            "湖面联调",
+            "Lake trials"
+          ],
+          [
+            "我们演示了双侧伴飞、全面环绕、尾随跟踪和环绕伴飞。地面站发送配置，合作方的无人机飞控根据目标位置更新飞行轨迹。",
+            "We demonstrated flanking, orbiting, following and orbiting a moving vessel. My ground station sent the configuration. The partner’s onboard software updated the flight trajectory."
+          ],
+          [
+            "湖面试验地图画面 · 取自空海协同演示，按视频时间排列。",
+            "Ground station map views · Frames from the joint trial, in chronological order."
+          ]
+        ]
+      }
+    ],
+    "pdf": [
+      "/downloads/02_jingtuzhihang_CN.pdf",
+      "/downloads/02_jingtuzhihang_EN.pdf"
+    ]
+  },
+  {
+    "slug": "yunchi",
+    "date": "DEC 2026",
+    "title": [
+      "云尺 · 双臂三维扫描",
+      "YunChi dual-arm scanning"
+    ],
+    "question": [
+      "如何让两台机械臂在正确的时刻看向同一件工件？",
+      "How do two arms observe the same part at the right time?"
+    ],
+    "role": [
+      "三人团队 · 运动控制与轨迹规划负责人",
+      "Three-person team · Motion control and planning lead"
+    ],
+    "intro": [
+      "我负责 CAN 通信、手眼标定、双臂规划、转台控制和调试台。队友从点云缺口选出新视角，我让双臂执行补扫。",
+      "I built the CAN interface and operator console, calibrated the camera and coordinated arm and turntable motion. I turned my teammates’ proposed viewpoints into executable rescans."
+    ],
+    "metric": "720",
+    "result": [
+      "六次完整联动采集保存的相机图像",
+      "Camera frames saved across six complete runs"
+    ],
+    "cover": "/assets/cases/yunchi/yunchi.webp",
+    "caption": [
+      "真机演示 · 2026 深科创秋季极客营松灵机器人赛道冠军",
+      "Hardware demo · AgileX Track Champion, Geek Camp 2026"
+    ],
+    "sections": [
+      {
+        "images": [
+          "/assets/cases/yunchi/system.svg"
+        ],
+        "title": [
+          "让工件始终留在视野里",
+          "Keeping the part in view"
+        ],
+        "text": [
+          [
+            "从底座转向工件",
+            "An object-centered path"
+          ],
+          [
+            "单轴试验中，底座偏转 15° 后，工件偏离画面中心 195 像素。我改用围绕工件选择的视角，通过手眼标定将目标位姿变换到机械臂坐标系。",
+            "A 15° base rotation shifted the part 195 pixels off center. I used object-centered views and hand–eye calibration to transform the target poses into arm coordinates."
+          ],
+          [
+            "分工与约束",
+            "Independent trajectories"
+          ],
+          [
+            "A 臂搭载独立控制的激光扫描仪，B 臂负责拍摄。我在统一参考系下求解逆运动学，限制各臂工作空间，让两臂按各自路径运动，无需锁定相对位姿。",
+            "Arm A carried an independently controlled laser scanner. Arm B carried the camera. I solved inverse kinematics in a common frame and constrained each workspace without locking the arms into a fixed relative pose."
+          ],
+          [
+            "两台松灵 PiPER · 相机 · 激光扫描仪 · 电控转台",
+            "Two AgileX PiPER arms · Camera · Laser scanner · Motorized turntable"
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/yunchi/timing.svg"
+        ],
+        "title": [
+          "同时启动，为什么还是拍晚了？",
+          "Why did the camera still fire late?"
+        ],
+        "text": [
+          [
+            "初始化耗时",
+            "Startup delay"
+          ],
+          [
+            "第一版在同一时刻启动双臂和相机，等相机初始化完成，机械臂已走过一段轨迹，预期视角随之错过。",
+            "The first version started both arms and the camera together. By the time the camera finished initializing, the arms had already moved past the intended views."
+          ],
+          [
+            "按弧段编排",
+            "Scheduling by arc"
+          ],
+          [
+            "我提前开启相机，在两臂共用的弧段时长内分配 10 个采集时刻。弧段结束后，转台转至下一角度，保持并回读位置，再执行下一轮。",
+            "I initialized the camera early and distributed ten exposures across the shared arc duration. Between rounds the turntable indexed, held position and reported its angle before motion resumed."
+          ],
+          [
+            "控制时序示意 · 两臂分别规划，按统一时间表执行。",
+            "Timing schematic · Independent paths run on a common schedule."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/yunchi/offsets.svg"
+        ],
+        "title": [
+          "72 轮实机调度的时间差",
+          "Start timing across 72 rounds"
+        ],
+        "text": [
+          [
+            "逐轮核对",
+            "Log analysis"
+          ],
+          [
+            "按轮比较两臂的启动时间偏移量，取绝对差。6 次完整采集中，最大记录差值为 16 ms。该指标描述软件调度，不能推断两臂的机械同步精度。",
+            "For every round the logs show the two arm start offsets. The largest absolute difference was 16 ms across six runs. This measures software dispatch timing, not physical synchronization."
+          ],
+          [
+            "单独测量回位",
+            "Return to reference"
+          ],
+          [
+            "另一次工作位校验中，六个关节各自的回位角误差均小于 0.05°。该值只描述回到工作位的状态，沿途跟踪误差未测。",
+            "A separate return-to-reference check reported less than 0.05° of angular error on each of six joints. This check covered the reference pose only. Path tracking error was not measured."
+          ],
+          [
+            "日志按运行开始时间排列 · 每列对应一轮，数值单位为毫秒。",
+            "Each row is a session on 6 Dec 2026. Columns are rounds. Values are in milliseconds."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/yunchi/view00.jpg",
+          "/assets/cases/yunchi/view01.jpg",
+          "/assets/cases/yunchi/view02.jpg",
+          "/assets/cases/yunchi/view03.jpg",
+          "/assets/cases/yunchi/view04.jpg",
+          "/assets/cases/yunchi/view05.jpg",
+          "/assets/cases/yunchi/view06.jpg",
+          "/assets/cases/yunchi/view07.jpg",
+          "/assets/cases/yunchi/view08.jpg",
+          "/assets/cases/yunchi/view09.jpg",
+          "/assets/cases/yunchi/view10.jpg",
+          "/assets/cases/yunchi/view11.jpg"
+        ],
+        "title": [
+          "同一件工件的十二个角度",
+          "Twelve views of one part"
+        ],
+        "text": [
+          [
+            "采集记录",
+            "Acquisition record"
+          ],
+          [
+            "图中取自 12 月 6 日 16:59 的同一组采集。每轮选第一帧，转台从 0° 到 330°，每次增加 30°。一轮内的 10 帧来自机械臂沿弧线移动的不同位置。",
+            "These are the first frames from each round of the 16:59 session on 6 December. The turntable advanced in 30° steps. Each round captured ten frames along an arm trajectory."
+          ],
+          [
+            "区分两套测量",
+            "What each sensor measured"
+          ],
+          [
+            "图像数量来自 B 臂。团队另行报告激光扫描精度达 0.02 mm 级，从激光扫描至出图不超过 3 分钟。相机帧数和关节角误差均不能证明扫描精度。",
+            "The image counts come from arm B. The team separately reported 0.02 mm class laser scanning and a scan-to-model time of at most three minutes. These figures describe the scanner, not arm positioning."
+          ],
+          [
+            "原始采集帧 · 标注为转台指令角度。",
+            "Original camera frames · Labels indicate commanded turntable angles."
+          ]
+        ]
+      }
+    ],
+    "pdf": [
+      "/downloads/03_yunchi_CN.pdf",
+      "/downloads/03_yunchi_EN.pdf"
+    ]
+  },
+  {
+    "slug": "physics-residual-learning",
+    "date": "JAN — DEC 2026",
+    "title": [
+      "HL-2A 等离子体诊断",
+      "HL-2A plasma diagnostics"
+    ],
+    "question": [
+      "已有物理估计时，神经网络还需要学什么？",
+      "What should a network learn when a physical estimate already exists?"
+    ],
+    "role": [
+      "校级大创负责人 · 第一作者 · 口头报告",
+      "Undergraduate project lead · First author · Oral presenter"
+    ],
+    "intro": [
+      "我提出用神经网络学习物理基准与参考剖面之间的差值，独立完成模型实现、对照实验和不确定性分析。",
+      "I proposed learning the discrepancy between a physics baseline and a reference profile. I implemented the models, designed the comparisons and evaluated uncertainty."
+    ],
+    "metric": "3.37 eV",
+    "result": [
+      "同次放电按时间留出测试，参照 IDA 的 RMSE",
+      "RMSE against IDA on a temporal holdout from one discharge"
+    ],
+    "cover": "/assets/cases/physics-residual-learning/feai-2026-presentation.jpg",
+    "caption": [
+      "FEAI 2026 现场 · 优秀论文三等奖",
+      "FEAI 2026 presentation · Outstanding Paper Award, Third Prize"
+    ],
+    "sections": [
+      {
+        "images": [
+          "/assets/cases/physics-residual-learning/system.svg"
+        ],
+        "title": [
+          "同一项大创中的两条研究线",
+          "Two questions in one research project"
+        ],
+        "text": [
+          [
+            "1–4 月 · 交互展示",
+            "January–April · Digital twin"
+          ],
+          [
+            "我基于已有的托卡马克模型完成数字孪生核心开发。在 Quest 3 上回放实验数据，修改参数后实时计算并展示等离子体空间分布的变化。",
+            "I developed the interactive core of a digital twin using an existing tokamak model. Users replayed experiments on Quest 3 and changed parameters to recompute the plasma distribution in real time."
+          ],
+          [
+            "9 月起 · 反演研究",
+            "From September · Inversion"
+          ],
+          [
+            "另一项任务是由诊断信号反演电子温度剖面。我使用 16 路电子回旋辐射信号与 4 路汤姆孙散射信号，输出 16 个径向位置的温度估计。",
+            "The second task was to recover an electron temperature profile from 16 electron cyclotron emission channels and four Thomson scattering signals. Each prediction covered 16 radial positions."
+          ],
+          [
+            "两项工作在年初共同规划，分别实现。",
+            "Both tasks were planned in January and implemented separately."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/physics-residual-learning/Figure_1.png"
+        ],
+        "title": [
+          "保留物理基准，只学习残差",
+          "Keep the physics and learn the correction"
+        ],
+        "text": [
+          [
+            "固定基准",
+            "Fixed baseline"
+          ],
+          [
+            "用训练和验证时段的数据估计各路 ECE 缩放系数，随后固定系数。光学厚近似给出每个通道的基准温度。",
+            "I estimated channel-specific scale factors from the training and validation periods, then fixed them. The optically thick approximation supplied the baseline temperature for each channel."
+          ],
+          [
+            "残差网络",
+            "Residual network"
+          ],
+          [
+            "将 20 路信号输入残差网络，输出层从零初始化，初始预测等于物理基准。网络逐步学习 IDA 参考剖面和基准之间的差值。",
+            "The network took all 20 signals. Zero initialization of the output layer made its initial prediction equal to the baseline. Training then learned the difference between the IDA profile and the baseline."
+          ],
+          [
+            "论文原图 1 · 输出剖面等于固定物理估计与网络修正之和。",
+            "Manuscript Fig. 1 · The predicted profile is the fixed estimate plus a learned correction."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/physics-residual-learning/rmse.svg"
+        ],
+        "title": [
+          "同一次放电内，修正有效吗？",
+          "Does correction help on later samples?"
+        ],
+        "text": [
+          [
+            "按时间验证",
+            "Chronological evaluation"
+          ],
+          [
+            "13,477 组样本按时间划分。训练 8,019 组，验证 1,414 组，缓冲 200 组，测试 3,844 组。在同一测试段上比较四种模型。",
+            "I split 13,477 samples in time order into 8,019 training, 1,414 validation, a 200-sample gap and 3,844 test samples. All four methods used the same test interval."
+          ],
+          [
+            "误差与适用范围",
+            "Where the result holds"
+          ],
+          [
+            "相对 IDA 的 RMSE 从 26.98 eV 降至 3.37 eV，线性修正也达到 4.27 eV。在设定的合成剖面形状变化下，固定基准表现最好。跨放电效果仍待验证。",
+            "RMSE against IDA fell from 26.98 to 3.37 eV. Linear correction reached 4.27 eV. Under the tested synthetic shape shifts, the fixed baseline performed best. Cross-discharge generalization remains open."
+          ],
+          [
+            "参考量为 IDA 输出，不能由此推断独立测温精度。",
+            "Agreement with IDA does not establish absolute temperature accuracy."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/physics-residual-learning/Figure_2.png"
+        ],
+        "title": [
+          "五组测试剖面与论文成果",
+          "Five held-out profiles and the paper"
+        ],
+        "text": [
+          [
+            "从剖面看误差",
+            "Inspecting profiles"
+          ],
+          [
+            "图中将留出样本的预测剖面与 IDA 参考曲线逐点比较。我另外测试噪声、缺失诊断信号和剖面变化，并评估预测区间覆盖率。",
+            "I compared predictions with IDA at each radial point. I also tested noise, missing signals and profile shifts, and evaluated prediction interval coverage."
+          ],
+          [
+            "第一作者 · 口头报告",
+            "First author · Oral presentation"
+          ],
+          [
+            "我提出研究问题、设计并实现算法与实验，撰写论文。导师指导文章结构和表述。论文获 FEAI 2026 优秀论文三等奖。",
+            "I proposed the research question, implemented the methods, designed the experiments and wrote the paper. My advisor guided the writing. The paper received the FEAI 2026 Outstanding Paper Award, Third Prize."
+          ],
+          [
+            "论文原图 2 · 同一次放电测试段的五组电子温度剖面。",
+            "Manuscript Fig. 2 · Five profiles from the test interval of one discharge."
+          ]
+        ]
+      }
+    ],
+    "pdf": [
+      "/downloads/04_physics-residual-learning_CN.pdf",
+      "/downloads/04_physics-residual-learning_EN.pdf"
+    ]
+  },
+  {
+    "slug": "quest-teleoperation",
+    "date": "SEP — OCT 2026",
+    "title": [
+      "第一视角无线遥操作",
+      "First-person teleoperation"
+    ],
+    "question": [
+      "怎样让转头看路像坐在车里一样自然？",
+      "How can a driver look around naturally from a remote vehicle?"
+    ],
+    "role": [
+      "个人兴趣项目 · 独立开发",
+      "Independent project · Hardware and software integration"
+    ],
+    "intro": [
+      "我把手柄输入映射为四驱底盘的差速指令，让头部转动控制双轴云台。驾驶者戴上 Quest 3 就能无线操控实车并实时查看路况。",
+      "I mapped hand controls to a four-wheel differential drive and head turns to a two-axis gimbal. The driver could steer the real vehicle and see its camera feed wirelessly in Quest 3."
+    ],
+    "metric": "237,082",
+    "result": [
+      "独立六视角重建实验的有效点数",
+      "Valid points in a separate six-view reconstruction"
+    ],
+    "cover": "/assets/cases/quest-teleoperation/quest-monocular-depth.webp",
+    "caption": [
+      "室内单目图像与估计深度 · 重建实验画面",
+      "Indoor RGB image and estimated depth · Reconstruction experiment"
+    ],
+    "sections": [
+      {
+        "images": [
+          "/assets/cases/quest-teleoperation/system.svg"
+        ],
+        "title": [
+          "把驾驶和重建分开",
+          "Decoupling driving from reconstruction"
+        ],
+        "text": [
+          [
+            "闭环遥操作",
+            "Driver feedback"
+          ],
+          [
+            "手柄负责前进、倒车和转向，头部姿态控制云台水平与俯仰。USB 摄像头接入车载 ESP32，控制与视频都走无线链路，驾驶时无需连接电脑线缆。",
+            "Hand controls drove the wheels while head pose set pan and tilt. A USB webcam connected to the onboard ESP32. Both control and video ran wirelessly, so no cable tethered the vehicle to the operator."
+          ],
+          [
+            "单目画面的取舍",
+            "A monocular display"
+          ],
+          [
+            "我把同一路视频映射到左右眼前水平错开的两个大平面，靠云台跟随转头改变视野。这样就能获得所需临场感，无须逐帧重建，也没有真实双目深度。",
+            "I displayed one feed on two large, horizontally offset planes. Turning the camera with the user’s head gave the desired sense of presence without per-frame reconstruction or true binocular depth."
+          ],
+          [
+            "STM32F103 · ESP32 · 单目摄像头 · 双轴舵机云台",
+            "STM32F103 · ESP32 · Monocular USB camera · Two-axis servo gimbal"
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/quest-teleoperation/inference.svg"
+        ],
+        "title": [
+          "模型推理占用了多少时间？",
+          "How much time did inference take?"
+        ],
+        "text": [
+          [
+            "相同输入，各自配置",
+            "Same inputs, different settings"
+          ],
+          [
+            "两种模型预热一次后，依次处理同一组 6 张图。MoGe-2 与 DA3-Small 的单帧中位数为 47.36 和 35.71 ms。DA3 首帧耗时 315 ms，因此保留逐帧数据。",
+            "After one warm-up, each model processed the same six images. Median times were 47.36 ms for MoGe-2 and 35.71 ms for DA3-Small. The first timed DA3 frame took 315 ms, which the median hides."
+          ],
+          [
+            "六视角联合推理",
+            "Six views together"
+          ],
+          [
+            "DA3 首次联合推理耗时 802.28 ms，过滤后保留 237,082 个点。两种模型处理分辨率不同，不能据此直接比较效率。采集到显示的总延迟未测。",
+            "The first joint DA3 pass took 802.28 ms and retained 237,082 points after filtering. Processing resolutions differed, so the timings cannot rank efficiency. Camera-to-display latency was not measured."
+          ],
+          [
+            "原始计时数据 · CUDA 同步，不含视频传输与头显显示。",
+            "Logged inference times with CUDA synchronization, excluding streaming and display."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/quest-teleoperation/multi-view-comparison.jpg",
+          "/assets/cases/quest-teleoperation/pointcloud-preview.png"
+        ],
+        "title": [
+          "从单目图像到室内点云",
+          "From one camera to an indoor point cloud"
+        ],
+        "text": [
+          [
+            "场景重建",
+            "Scene reconstruction"
+          ],
+          [
+            "我在宿舍里采集不同方向的图像，利用单目深度估计生成彩色点云和纹理网格，并在头显内查看结果。图中是室内局部场景，未进行米制精度验证。",
+            "I captured different views of a room, generated colored points and textured meshes from monocular imagery and viewed the output in the headset. The preview shows a partial scene. Metric accuracy was not evaluated."
+          ],
+          [
+            "驾驶时保留什么？",
+            "What belongs in the driving loop?"
+          ],
+          [
+            "体验中最重要的是转头时视野跟着改变。因此我保留云台控制和实时图传，独立运行三维感知实验，避免把模型推理时间加入每次视角更新。",
+            "What mattered for driving was that the view changed when I turned my head. I kept the gimbal and live stream in the driving loop and ran 3D inference separately."
+          ],
+          [
+            "左为单目图像和深度估计，右为重建点云预览。",
+            "Left, RGB and estimated depth. Right, a preview of the reconstructed points."
+          ]
+        ]
+      }
+    ],
+    "pdf": [
+      "/downloads/05_quest-teleoperation_CN.pdf",
+      "/downloads/05_quest-teleoperation_EN.pdf"
+    ]
+  },
+  {
+    "slug": "thermal-control",
+    "date": "JAN — DEC 2025",
+    "title": [
+      "精密温度控制",
+      "Precision temperature control"
+    ],
+    "question": [
+      "怎样兼顾快速升温和接近目标时的稳定性？",
+      "How can a heater rise quickly and still settle near its target?"
+    ],
+    "role": [
+      "校级大创负责人 · 控制与软件独立开发",
+      "Undergraduate project lead · Sole control and software developer"
+    ],
+    "intro": [
+      "我建立热响应模型，独立编写 STM32H743 固件、Python 上位机与控制算法。电路与 PCB 由队友负责。",
+      "I modeled the thermal response and wrote the STM32H743 firmware, Python host application and control algorithms. Teammates designed the electronics and PCB."
+    ],
+    "metric": "≤ 0.2 °C",
+    "result": [
+      "空气中石英棉单点稳态温度波动",
+      "Steady-state fluctuation at one point in quartz wool in air"
+    ],
+    "cover": "/assets/cases/thermal-control/chamber.jpg",
+    "caption": [
+      "装置复原示意图 · A 为设计，B 为测试条件",
+      "Reconstructed schematic · A shows the design, B the test setup"
+    ],
+    "sections": [
+      {
+        "images": [
+          "/assets/cases/thermal-control/system.svg"
+        ],
+        "title": [
+          "从水浴设计到空气台架验证",
+          "From a water bath design to an air test"
+        ],
+        "text": [
+          [
+            "设计工况",
+            "Design conditions"
+          ],
+          [
+            "设计面向钙钛矿培养。水由一端底部进入，从另一端顶部流出。两块隔板减小流动对中央区域的扰动，上下加热棒向中央腔体供热。",
+            "The design targeted perovskite growth. Water would enter at the bottom and leave through the opposite top outlet. Two baffles sheltered the central region, heated from above and below."
+          ],
+          [
+            "实际测试",
+            "Bench conditions"
+          ],
+          [
+            "实际高温试验使用空气中的石英棉，单个 PT100 反馈温度，并用测温仪核对。等功率下的水温换算来自热模型，水浴稳定性需要独立验证。",
+            "I heated quartz wool in air, read a single PT100 and checked it with a reference thermometer. The equal-power conversion to water temperature came from the model. Water-bath stability still needs its own test."
+          ],
+          [
+            "图中的反馈只来自石英棉上的一个测点。",
+            "The feedback loop uses one measurement point on the quartz wool."
+          ]
+        ]
+      },
+      {
+        "images": [
+          "/assets/cases/thermal-control/pid.svg"
+        ],
+        "title": [
+          "不同温区需要不同的控制增益",
+          "Scheduling gains across temperature ranges"
+        ],
+        "text": [
+          [
+            "温区与饱和",
+            "Thermal lag and saturation"
+          ],
+          [
+            "固定参数难以兼顾不同温区。升温时输出可能饱和，积分项仍在累积，接近设定值后容易超调。我结合分段 PID、Lambda 整定和积分抗饱和处理这一问题。",
+            "Fixed gains performed unevenly across temperatures. During heating, integral error could accumulate while the actuator saturated. I combined gain scheduling, lambda tuning and anti-windup to limit overshoot."
+          ],
+          [
+            "100–300 ℃ 台架结果",
+            "Bench results at 100–300 °C"
+          ],
+          [
+            "在代表性测试中，超调不超过 2 ℃，稳定后波动不超过 0.2 ℃。该结果描述一个测点随时间的变化，腔体内的空间均匀性需要多点测量。",
+            "In representative tests, overshoot stayed within 2 °C and steady-state fluctuations within 0.2 °C. These values describe variation over time at a single point. Spatial uniformity would require multiple sensors."
+          ],
+          [
+            "功能框图 · 历史记录未保留完整参数更新公式。",
+            "Functional diagram · The exact gain update equation was not archived."
+          ]
+        ]
+      }
+    ],
+    "pdf": [
+      "/downloads/06_thermal-control_CN.pdf",
+      "/downloads/06_thermal-control_EN.pdf"
+    ]
+  }
+]
